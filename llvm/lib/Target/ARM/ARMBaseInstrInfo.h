@@ -860,16 +860,19 @@ void addPredicatedMveVpredROp(MachineInstrBuilder &MIB, unsigned Cond,
 /// Returns the number of instructions required to materialize the given
 /// constant in a register, or 3 if a literal pool load is needed.
 /// If ForCodesize is specified, an approximate cost in bytes is returned.
+/// If Foldable is specified, assume one direct immediate is free.
 unsigned ConstantMaterializationCost(unsigned Val,
                                      const ARMSubtarget *Subtarget,
-                                     bool ForCodesize = false);
+                                     bool ForCodesize = false,
+                                     bool Foldable = false);
 
 /// Returns true if Val1 has a lower Constant Materialization Cost than Val2.
 /// Uses the cost from ConstantMaterializationCost, first with ForCodesize as
 /// specified. If the scores are equal, return the comparison for !ForCodesize.
 bool HasLowerConstantMaterializationCost(unsigned Val1, unsigned Val2,
                                          const ARMSubtarget *Subtarget,
-                                         bool ForCodesize = false);
+                                         bool ForCodesize = false,
+                                         bool Foldable = false);
 
 // Return the immediate if this is ADDri or SUBri, scaled as appropriate.
 // Returns 0 for unknown instructions.

@@ -3301,15 +3301,12 @@ define b128 @test_bitinsert_ptr_addrspace3_const(b128 %base, ptr addrspace(3) %v
 ;
 ; THUMB-M-LABEL: test_bitinsert_ptr_addrspace3_const:
 ; THUMB-M:       @ %bb.0:
-; THUMB-M-NEXT:    .save {r7, lr}
-; THUMB-M-NEXT:    push {r7, lr}
-; THUMB-M-NEXT:    ldr.w r12, [sp, #8]
+; THUMB-M-NEXT:    ldr.w r12, [sp]
 ; THUMB-M-NEXT:    uxth r0, r0
-; THUMB-M-NEXT:    movw lr, #65535
-; THUMB-M-NEXT:    bic.w r1, r1, lr
+; THUMB-M-NEXT:    bfc r1, #0, #16
 ; THUMB-M-NEXT:    orr.w r0, r0, r12, lsl #16
 ; THUMB-M-NEXT:    orr.w r1, r1, r12, lsr #16
-; THUMB-M-NEXT:    pop {r7, pc}
+; THUMB-M-NEXT:    bx lr
 ;
 ; THUMB-A-LABEL: test_bitinsert_ptr_addrspace3_const:
 ; THUMB-A:       @ %bb.0:

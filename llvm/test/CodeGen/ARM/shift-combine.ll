@@ -1782,13 +1782,12 @@ define <4 x i16> @lshr_into_vsri_i16(<4 x i16> %a, <4 x i16> %b) {
 ;
 ; CHECK-ALIGN-LABEL: lshr_into_vsri_i16:
 ; CHECK-ALIGN:       @ %bb.0: @ %bb1
-; CHECK-ALIGN-NEXT:    movw r12, #8191
+; CHECK-ALIGN-NEXT:    ldrh.w r12, [sp]
+; CHECK-ALIGN-NEXT:    bfc r0, #0, #13
 ; CHECK-ALIGN-NEXT:    bfc r1, #0, #13
-; CHECK-ALIGN-NEXT:    bic.w r12, r0, r12
-; CHECK-ALIGN-NEXT:    ldrh.w r0, [sp]
 ; CHECK-ALIGN-NEXT:    bfc r2, #0, #13
 ; CHECK-ALIGN-NEXT:    bfc r3, #0, #13
-; CHECK-ALIGN-NEXT:    orr.w r0, r12, r0, lsr #3
+; CHECK-ALIGN-NEXT:    orr.w r0, r0, r12, lsr #3
 ; CHECK-ALIGN-NEXT:    ldrh.w r12, [sp, #4]
 ; CHECK-ALIGN-NEXT:    orr.w r1, r1, r12, lsr #3
 ; CHECK-ALIGN-NEXT:    ldrh.w r12, [sp, #8]

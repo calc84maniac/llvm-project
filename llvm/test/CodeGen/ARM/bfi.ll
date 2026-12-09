@@ -273,9 +273,8 @@ define void @bfi1_use(i32 %a, i32 %b) {
 define i32 @bfi2(i32 %a, i32 %b) {
 ; CHECK-LABEL: bfi2:
 ; CHECK:       @ %bb.0:
-; CHECK-NEXT:    movw r2, #65148
-; CHECK-NEXT:    movt r2, #65535
-; CHECK-NEXT:    and r1, r1, r2
+; CHECK-NEXT:    movw r2, #387
+; CHECK-NEXT:    bic r1, r1, r2
 ; CHECK-NEXT:    and r2, r0, #1
 ; CHECK-NEXT:    orr r1, r1, r2
 ; CHECK-NEXT:    and r2, r0, #2
@@ -334,9 +333,8 @@ define void @bfi2_uses(i32 %a, i32 %b) {
 define i32 @bfi3(i32 %a, i32 %b) {
 ; CHECK-LABEL: bfi3:
 ; CHECK:       @ %bb.0:
-; CHECK-NEXT:    movw r2, #65148
-; CHECK-NEXT:    movt r2, #65535
-; CHECK-NEXT:    and r1, r1, r2
+; CHECK-NEXT:    movw r2, #387
+; CHECK-NEXT:    bic r1, r1, r2
 ; CHECK-NEXT:    and r2, r0, #1
 ; CHECK-NEXT:    orr r1, r1, r2
 ; CHECK-NEXT:    and r2, r0, #128

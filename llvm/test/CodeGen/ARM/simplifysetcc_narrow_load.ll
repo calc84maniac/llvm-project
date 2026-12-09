@@ -411,14 +411,10 @@ define i1 @test_48_17_0(ptr %y) {
 ; CHECK-LE-LABEL: test_48_17_0:
 ; CHECK-LE:       @ %bb.0:
 ; CHECK-LE-NEXT:    ldr r0, [r0]
-; CHECK-LE-NEXT:    ldr r1, .LCPI11_0
-; CHECK-LE-NEXT:    ands r0, r0, r1
+; CHECK-LE-NEXT:    bic r0, r0, #16646144
+; CHECK-LE-NEXT:    bics r0, r0, #-16777216
 ; CHECK-LE-NEXT:    movne r0, #1
 ; CHECK-LE-NEXT:    mov pc, lr
-; CHECK-LE-NEXT:    .p2align 2
-; CHECK-LE-NEXT:  @ %bb.1:
-; CHECK-LE-NEXT:  .LCPI11_0:
-; CHECK-LE-NEXT:    .long 131071 @ 0x1ffff
 ;
 ; CHECK-V7-LE-LABEL: test_48_17_0:
 ; CHECK-V7-LE:       @ %bb.0:
@@ -433,14 +429,10 @@ define i1 @test_48_17_0(ptr %y) {
 ; CHECK-BE-NEXT:    ldr r1, [r0]
 ; CHECK-BE-NEXT:    ldrh r0, [r0, #4]
 ; CHECK-BE-NEXT:    orr r0, r0, r1, lsl #16
-; CHECK-BE-NEXT:    ldr r1, .LCPI11_0
-; CHECK-BE-NEXT:    ands r0, r0, r1
+; CHECK-BE-NEXT:    bic r0, r0, #16646144
+; CHECK-BE-NEXT:    bics r0, r0, #-16777216
 ; CHECK-BE-NEXT:    movne r0, #1
 ; CHECK-BE-NEXT:    mov pc, lr
-; CHECK-BE-NEXT:    .p2align 2
-; CHECK-BE-NEXT:  @ %bb.1:
-; CHECK-BE-NEXT:  .LCPI11_0:
-; CHECK-BE-NEXT:    .long 131071 @ 0x1ffff
 ;
 ; CHECK-V7-BE-LABEL: test_48_17_0:
 ; CHECK-V7-BE:       @ %bb.0:

@@ -3204,10 +3204,12 @@ bool ARMBaseInstrInfo::foldImmediate(MachineInstr &UseMI, MachineInstr &DefMI,
   case ARM::ADDrr:
   case ARM::ORRrr:
   case ARM::EORrr:
+  case ARM::BICrr:
   case ARM::t2SUBrr:
   case ARM::t2ADDrr:
   case ARM::t2ORRrr:
-  case ARM::t2EORrr: {
+  case ARM::t2EORrr:
+  case ARM::t2BICrr: {
     Commute = UseMI.getOperand(2).getReg() != Reg;
     switch (UseOpc) {
     default: break;
@@ -3230,6 +3232,10 @@ bool ARMBaseInstrInfo::foldImmediate(MachineInstr &UseMI, MachineInstr &DefMI,
       break;
     case ARM::ORRrr:
     case ARM::EORrr:
+    case ARM::BICrr:
+      if (UseOpc == ARM::BICrr && Commute)
+        return false;
+
       if (!ARM_AM::isSOImmTwoPartVal(ImmVal))
         return false;
       SOImmValV1 = (uint32_t)ARM_AM::getSOImmTwoPartFirst(ImmVal);
@@ -3238,6 +3244,7 @@ bool ARMBaseInstrInfo::foldImmediate(MachineInstr &UseMI, MachineInstr &DefMI,
       default: break;
       case ARM::ORRrr: NewUseOpc = ARM::ORRri; break;
       case ARM::EORrr: NewUseOpc = ARM::EORri; break;
+      case ARM::BICrr: NewUseOpc = ARM::BICri; break;
       }
       break;
     case ARM::t2ADDrr:
@@ -3263,6 +3270,10 @@ bool ARMBaseInstrInfo::foldImmediate(MachineInstr &UseMI, MachineInstr &DefMI,
     }
     case ARM::t2ORRrr:
     case ARM::t2EORrr:
+    case ARM::t2BICrr:
+      if (UseOpc == ARM::t2BICrr && Commute)
+        return false;
+
       if (!ARM_AM::isT2SOImmTwoPartVal(ImmVal))
         return false;
       SOImmValV1 = (uint32_t)ARM_AM::getT2SOImmTwoPartFirst(ImmVal);
@@ -3271,6 +3282,7 @@ bool ARMBaseInstrInfo::foldImmediate(MachineInstr &UseMI, MachineInstr &DefMI,
       default: break;
       case ARM::t2ORRrr: NewUseOpc = ARM::t2ORRri; break;
       case ARM::t2EORrr: NewUseOpc = ARM::t2EORri; break;
+      case ARM::t2BICrr: NewUseOpc = ARM::t2BICri; break;
       }
       break;
     }
@@ -5479,8 +5491,15 @@ MachineInstr *llvm::findCMPToFoldIntoCBZ(MachineInstr *Br,
 
 unsigned llvm::ConstantMaterializationCost(unsigned Val,
                                            const ARMSubtarget *Subtarget,
-                                           bool ForCodesize) {
+                                           bool ForCodesize,
+                                           bool Foldable) {
   if (Subtarget->isThumb()) {
+    if (Foldable && Subtarget->hasThumb2()) {
+      if (ARM_AM::getT2SOImmVal(Val) != -1) // direct fold
+        return 0;
+      if (ARM_AM::isT2SOImmTwoPartVal(Val)) // one instr + fold
+        return ForCodesize ? 4 : 1;
+    }
     if (Val <= 255) // MOV
       return ForCodesize ? 2 : 1;
     if (Subtarget->hasThumb2() && (ARM_AM::getT2SOImmVal(Val) != -1 || // MOV
@@ -5495,14 +5514,18 @@ unsigned llvm::ConstantMaterializationCost(unsigned Val,
     if (ARM_AM::isThumbImmShiftedVal(Val)) // MOV + LSL
       return ForCodesize ? 4 : 2;
   } else {
-    if (ARM_AM::getSOImmVal(Val) != -1) // MOV
-      return ForCodesize ? 4 : 1;
+    if (ARM_AM::getSOImmVal(Val) != -1) // MOV or direct fold
+      return Foldable ? 0 : (ForCodesize ? 4 : 1);
     if (ARM_AM::getSOImmVal(~Val) != -1) // MVN
       return ForCodesize ? 4 : 1;
     if (Subtarget->hasV6T2Ops() && Val <= 0xffff) // MOVW
       return ForCodesize ? 4 : 1;
-    if (ARM_AM::isSOImmTwoPartVal(Val)) // two instrs
-      return ForCodesize ? 8 : 2;
+    if (ARM_AM::isSOImmTwoPartVal(Val)) {
+      if (Foldable) // one instr + fold
+        return ForCodesize ? 4 : 1;
+      else // two instrs
+        return ForCodesize ? 8 : 2;
+    }
     if (ARM_AM::isSOImmTwoPartValNeg(Val)) // two instrs
       return ForCodesize ? 8 : 2;
   }
@@ -5513,18 +5536,20 @@ unsigned llvm::ConstantMaterializationCost(unsigned Val,
 
 bool llvm::HasLowerConstantMaterializationCost(unsigned Val1, unsigned Val2,
                                                const ARMSubtarget *Subtarget,
-                                               bool ForCodesize) {
+                                               bool ForCodesize,
+                                               bool Foldable) {
   // Check with ForCodesize
-  unsigned Cost1 = ConstantMaterializationCost(Val1, Subtarget, ForCodesize);
-  unsigned Cost2 = ConstantMaterializationCost(Val2, Subtarget, ForCodesize);
+  unsigned Cost1, Cost2;
+  Cost1 = ConstantMaterializationCost(Val1, Subtarget, ForCodesize, Foldable);
+  Cost2 = ConstantMaterializationCost(Val2, Subtarget, ForCodesize, Foldable);
   if (Cost1 < Cost2)
     return true;
   if (Cost1 > Cost2)
     return false;
 
   // If they are equal, try with !ForCodesize
-  return ConstantMaterializationCost(Val1, Subtarget, !ForCodesize) <
-         ConstantMaterializationCost(Val2, Subtarget, !ForCodesize);
+  return ConstantMaterializationCost(Val1, Subtarget, !ForCodesize, Foldable) <
+         ConstantMaterializationCost(Val2, Subtarget, !ForCodesize, Foldable);
 }
 
 /// Constants defining how certain sequences should be outlined.

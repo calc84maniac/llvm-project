@@ -83,8 +83,7 @@ define i32 @test_add_i8(i32 %a, i32 %b, i1 %tst) {
 ;
 ; CHECK-T2-LABEL: test_add_i8:
 ; CHECK-T2:       @ %bb.0:
-; CHECK-T2-NEXT:    movw r3, #511
-; CHECK-T2-NEXT:    bics r1, r3
+; CHECK-T2-NEXT:    bfc r1, #0, #9
 ; CHECK-T2-NEXT:    lsls r2, r2, #31
 ; CHECK-T2-NEXT:    it ne
 ; CHECK-T2-NEXT:    bicne r1, r0, #255
@@ -133,12 +132,11 @@ define i32 @test_add_i12(i32 %a, i32 %b, i1 %tst) {
 ;
 ; CHECK-T2-LABEL: test_add_i12:
 ; CHECK-T2:       @ %bb.0:
-; CHECK-T2-NEXT:    movw r3, #8191
-; CHECK-T2-NEXT:    bics r1, r3
-; CHECK-T2-NEXT:    movw r12, #4095
+; CHECK-T2-NEXT:    bfc r0, #0, #12
+; CHECK-T2-NEXT:    bfc r1, #0, #13
 ; CHECK-T2-NEXT:    lsls r2, r2, #31
 ; CHECK-T2-NEXT:    it ne
-; CHECK-T2-NEXT:    bicne.w r1, r0, r12
+; CHECK-T2-NEXT:    movne r1, r0
 ; CHECK-T2-NEXT:    addw r0, r1, #854
 ; CHECK-T2-NEXT:    bx lr
 ;

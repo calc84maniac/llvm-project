@@ -3896,17 +3896,24 @@ void ARMDAGToDAGISel::Select(SDNode *N) {
     // can be more optimally materialized when negated. If this is the case we
     // can negate the immediate and use a BIC instead.
     auto *N1C = dyn_cast<ConstantSDNode>(N->getOperand(1));
-    if (N1C && N1C->hasOneUse() && Subtarget->isThumb()) {
+    if (N1C && N1C->hasOneUse()) {
       uint32_t Imm = (uint32_t) N1C->getZExtValue();
 
-      // In Thumb2 mode, an AND can take a 12-bit immediate. If this
+      // Outside Thumb1 mode, an AND can take a 12-bit immediate. If this
       // immediate can be negated and fit in the immediate operand of
-      // a t2BIC, don't do any manual transform here as this can be
+      // a BIC/t2BIC, don't do any manual transform here as this can be
       // handled by the generic ISel machinery.
-      bool PreferImmediateEncoding =
-        Subtarget->hasThumb2() && (is_t2_so_imm(Imm) || is_t2_so_imm_not(Imm));
+      bool PreferImmediateEncoding = false;
+      if (!Subtarget->isThumb())
+        PreferImmediateEncoding = is_so_imm(Imm) || is_so_imm_not(Imm);
+      else if (Subtarget->hasThumb2())
+        PreferImmediateEncoding = is_t2_so_imm(Imm) || is_t2_so_imm_not(Imm);
+      // Also, ensure ISel BFC pattern is not replaced by BIC when available.
+      if (Subtarget->hasV6T2Ops() && ARM::isBitFieldInvertedMask(Imm) &&
+          N->getOperand(0)->hasOneUse())
+        PreferImmediateEncoding = true;
       if (!PreferImmediateEncoding &&
-          HasLowerConstantMaterializationCost(~Imm, Imm, Subtarget)) {
+          HasLowerConstantMaterializationCost(~Imm, Imm, Subtarget, true)) {
         // The current immediate costs more to materialize than a negated
         // immediate, so negate the immediate and use a BIC.
         SDValue NewImm = CurDAG->getConstant(~Imm, dl, MVT::i32);
@@ -3915,18 +3922,18 @@ void ARMDAGToDAGISel::Select(SDNode *N) {
         if (NewImm->getNodeId() == -1)
           CurDAG->RepositionNode(N->getIterator(), NewImm.getNode());
 
-        if (!Subtarget->hasThumb2()) {
+        if (Subtarget->isThumb1Only()) {
           SDValue Ops[] = {CurDAG->getRegister(ARM::CPSR, MVT::i32),
                            N->getOperand(0), NewImm, getAL(CurDAG, dl),
                            CurDAG->getRegister(0, MVT::i32)};
           ReplaceNode(N, CurDAG->getMachineNode(ARM::tBIC, dl, MVT::i32, Ops));
           return;
         } else {
+          unsigned Opc = Subtarget->isThumb() ? ARM::t2BICrr : ARM::BICrr;
           SDValue Ops[] = {N->getOperand(0), NewImm, getAL(CurDAG, dl),
                            CurDAG->getRegister(0, MVT::i32),
                            CurDAG->getRegister(0, MVT::i32)};
-          ReplaceNode(N,
-                      CurDAG->getMachineNode(ARM::t2BICrr, dl, MVT::i32, Ops));
+          ReplaceNode(N, CurDAG->getMachineNode(Opc, dl, MVT::i32, Ops));
           return;
         }
       }
