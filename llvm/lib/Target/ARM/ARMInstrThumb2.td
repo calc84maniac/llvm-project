@@ -2330,7 +2330,8 @@ def t2MOVTi16_ga_pcrel : PseudoInst<(outs rGPR:$Rd),
                      Sched<[WriteALU]>, Requires<[IsThumb, HasV8MBaseline]>;
 } // Constraints
 
-def : T2Pat<(or rGPR:$src, 0xffff0000), (t2MOVTi16 rGPR:$src, 0xffff)>;
+def : Pat<(or rGPR:$src, 0xffff0000), (t2MOVTi16 rGPR:$src, 0xffff)>,
+          Requires<[IsThumb, HasV8MBaseline]>;
 
 //===----------------------------------------------------------------------===//
 //  Extend Instructions.

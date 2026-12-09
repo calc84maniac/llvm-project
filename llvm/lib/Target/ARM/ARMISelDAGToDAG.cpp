@@ -3885,6 +3885,38 @@ void ARMDAGToDAGISel::Select(SDNode *N) {
     if (tryV6T2BitfieldExtractOp(N, false))
       return;
 
+    // (and (or x, c2), c1) and top 16-bits of c1 and c2 match, lower 16-bits
+    // of c1 are 0xffff, and lower 16-bit of c2 are 0. That is, the top 16-bits
+    // are entirely contributed by c2 and lower 16-bits are entirely contributed
+    // by x. That's equal to (or (and x, 0xffff), (and c1, 0xffff0000)).
+    // Select it to: "movt x, ((c1 & 0xffff) >> 16)
+    unsigned Opc = (Subtarget->isThumb() && Subtarget->hasV8MBaselineOps())
+      ? ARM::t2MOVTi16
+      : (Subtarget->hasV6T2Ops() ? ARM::MOVTi16 : 0);
+    EVT VT = N->getValueType(0);
+    if (Opc && VT == MVT::i32) {
+      SDValue N0 = N->getOperand(0), N1 = N->getOperand(1);
+      auto *N1C = dyn_cast<ConstantSDNode>(N1);
+      if (N1C && N0.getOpcode() == ISD::OR && N0.getNode()->hasOneUse()) {
+        SDValue N2 = N0.getOperand(1);
+        ConstantSDNode *N2C = dyn_cast<ConstantSDNode>(N2);
+        if (N2C) {
+          unsigned N1CVal = N1C->getZExtValue();
+          unsigned N2CVal = N2C->getZExtValue();
+          if ((N1CVal & 0xffff0000U) == (N2CVal & 0xffff0000U) &&
+              (N1CVal & 0xffffU) == 0xffffU &&
+              (N2CVal & 0xffffU) == 0x0U) {
+            SDValue Imm16 = CurDAG->getTargetConstant((N2CVal & 0xFFFF0000U) >> 16,
+                                                      dl, MVT::i32);
+            SDValue Ops[] = { N0.getOperand(0), Imm16,
+                              getAL(CurDAG, dl), CurDAG->getRegister(0, MVT::i32) };
+            ReplaceNode(N, CurDAG->getMachineNode(Opc, dl, VT, Ops));
+            return;
+          }
+        }
+      }
+    }
+
     // If an immediate is used in an AND node, it is possible that the immediate
     // can be more optimally materialized when negated. If this is the case we
     // can negate the immediate and use a BIC instead.
@@ -3925,43 +3957,6 @@ void ARMDAGToDAGISel::Select(SDNode *N) {
         }
       }
     }
-
-    // (and (or x, c2), c1) and top 16-bits of c1 and c2 match, lower 16-bits
-    // of c1 are 0xffff, and lower 16-bit of c2 are 0. That is, the top 16-bits
-    // are entirely contributed by c2 and lower 16-bits are entirely contributed
-    // by x. That's equal to (or (and x, 0xffff), (and c1, 0xffff0000)).
-    // Select it to: "movt x, ((c1 & 0xffff) >> 16)
-    EVT VT = N->getValueType(0);
-    if (VT != MVT::i32)
-      break;
-    unsigned Opc = (Subtarget->isThumb() && Subtarget->hasThumb2())
-      ? ARM::t2MOVTi16
-      : (Subtarget->hasV6T2Ops() ? ARM::MOVTi16 : 0);
-    if (!Opc)
-      break;
-    SDValue N0 = N->getOperand(0), N1 = N->getOperand(1);
-    N1C = dyn_cast<ConstantSDNode>(N1);
-    if (!N1C)
-      break;
-    if (N0.getOpcode() == ISD::OR && N0.getNode()->hasOneUse()) {
-      SDValue N2 = N0.getOperand(1);
-      ConstantSDNode *N2C = dyn_cast<ConstantSDNode>(N2);
-      if (!N2C)
-        break;
-      unsigned N1CVal = N1C->getZExtValue();
-      unsigned N2CVal = N2C->getZExtValue();
-      if ((N1CVal & 0xffff0000U) == (N2CVal & 0xffff0000U) &&
-          (N1CVal & 0xffffU) == 0xffffU &&
-          (N2CVal & 0xffffU) == 0x0U) {
-        SDValue Imm16 = CurDAG->getTargetConstant((N2CVal & 0xFFFF0000U) >> 16,
-                                                  dl, MVT::i32);
-        SDValue Ops[] = { N0.getOperand(0), Imm16,
-                          getAL(CurDAG, dl), CurDAG->getRegister(0, MVT::i32) };
-        ReplaceNode(N, CurDAG->getMachineNode(Opc, dl, VT, Ops));
-        return;
-      }
-    }
-
     break;
   }
   case ARMISD::UMAAL: {
