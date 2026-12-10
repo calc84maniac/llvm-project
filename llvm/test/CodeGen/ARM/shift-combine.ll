@@ -676,15 +676,12 @@ define arm_aapcscc void @test_shift16_mask15(ptr nocapture %p) {
 ;
 ; CHECK-V6M-LABEL: test_shift16_mask15:
 ; CHECK-V6M:       @ %bb.0: @ %entry
-; CHECK-V6M-NEXT:    ldrh r1, [r0, #2]
-; CHECK-V6M-NEXT:    ldr r2, .LCPI21_0
-; CHECK-V6M-NEXT:    ands r2, r1
+; CHECK-V6M-NEXT:    movs r1, #128
+; CHECK-V6M-NEXT:    revsh r1, r1
+; CHECK-V6M-NEXT:    ldrh r2, [r0, #2]
+; CHECK-V6M-NEXT:    bics r2, r1
 ; CHECK-V6M-NEXT:    str r2, [r0]
 ; CHECK-V6M-NEXT:    bx lr
-; CHECK-V6M-NEXT:    .p2align 2
-; CHECK-V6M-NEXT:  @ %bb.1:
-; CHECK-V6M-NEXT:  .LCPI21_0:
-; CHECK-V6M-NEXT:    .long 32767 @ 0x7fff
 entry:
   %0 = load i32, ptr %p, align 4
   %shl = lshr i32 %0, 16
@@ -1800,7 +1797,8 @@ define <4 x i16> @lshr_into_vsri_i16(<4 x i16> %a, <4 x i16> %b) {
 ; CHECK-V6M-LABEL: lshr_into_vsri_i16:
 ; CHECK-V6M:       @ %bb.0: @ %bb1
 ; CHECK-V6M-NEXT:    push {r4, r5, r7, lr}
-; CHECK-V6M-NEXT:    ldr r4, .LCPI41_0
+; CHECK-V6M-NEXT:    movs r4, #224
+; CHECK-V6M-NEXT:    revsh r4, r4
 ; CHECK-V6M-NEXT:    ands r0, r4
 ; CHECK-V6M-NEXT:    add r5, sp, #16
 ; CHECK-V6M-NEXT:    ldrh r5, [r5]
@@ -1822,10 +1820,6 @@ define <4 x i16> @lshr_into_vsri_i16(<4 x i16> %a, <4 x i16> %b) {
 ; CHECK-V6M-NEXT:    lsrs r4, r4, #3
 ; CHECK-V6M-NEXT:    adds r3, r4, r3
 ; CHECK-V6M-NEXT:    pop {r4, r5, r7, pc}
-; CHECK-V6M-NEXT:    .p2align 2
-; CHECK-V6M-NEXT:  @ %bb.1:
-; CHECK-V6M-NEXT:  .LCPI41_0:
-; CHECK-V6M-NEXT:    .long 4294959104 @ 0xffffe000
 bb1:
   %0 = and <4 x i16> %a, splat (i16 -8192)
   %1 = lshr <4 x i16> %b, splat (i16 3)

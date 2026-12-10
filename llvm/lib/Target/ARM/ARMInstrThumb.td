@@ -78,6 +78,18 @@ def thumb_immshifted_shamt : SDNodeXForm<imm, [{
   return CurDAG->getTargetConstant(V, SDLoc(N), MVT::i32);
 }]>;
 
+// Break imm's up into two pieces: an immediate + sign-extended byteswap.
+// This uses thumb_immswapped to match and thumb_immswapped_val to get
+// the value piece.
+def thumb_immswapped : PatLeaf<(i32 imm), [{
+  return ARM_AM::isThumbImmSwappedVal((unsigned)N->getZExtValue());
+}]>;
+
+def thumb_immswapped_val : SDNodeXForm<imm, [{
+  unsigned V = ARM_AM::getThumbImmSwappedVal((unsigned)N->getZExtValue());
+  return CurDAG->getTargetConstant(V, SDLoc(N), MVT::i32);
+}]>;
+
 def imm256_510 : ImmLeaf<i32, [{
   return Imm >= 256 && Imm < 511;
 }]>;
@@ -1751,6 +1763,10 @@ def : T1Pat<(i32 imm0_255_comp:$src),
 def : T1Pat<(i32 imm256_510:$src),
             (tADDi8 (tMOVi8 255),
                     (thumb_imm256_510_addend imm:$src))>;
+
+def : T1Pat<(i32 thumb_immswapped:$src),
+            (tREVSH (tMOVi8 (thumb_immswapped_val imm:$src)))>,
+            Requires<[IsThumb, IsThumb1Only, HasV6]>;
 
 // Pseudo instruction that combines ldr from constpool and add pc. This should
 // be expanded into two instructions late to allow if-conversion and

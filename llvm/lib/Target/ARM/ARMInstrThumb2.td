@@ -4358,6 +4358,10 @@ def : t2InstAlias<"hvc\t$imm16", (t2HVC imm0_65535:$imm16)> {
 // Non-Instruction Patterns
 //
 
+// Two piece imm, for size optimization over movw + movt.
+def : T2Pat<(i32 thumb_immswapped:$src),
+            (t2REVSH (t2MOVi (thumb_immswapped_val imm:$src)))>;
+
 // 32-bit immediate using movw + movt.
 // This is a single pseudo instruction to make it re-materializable.
 // FIXME: Remove this when we can do generalized remat.

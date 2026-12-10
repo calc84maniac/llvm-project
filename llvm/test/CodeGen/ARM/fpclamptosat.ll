@@ -502,7 +502,8 @@ define i16 @stest_f64i16(double %x) {
 ; SOFT-NEXT:  @ %bb.1: @ %entry
 ; SOFT-NEXT:    mov r0, r1
 ; SOFT-NEXT:  .LBB9_2: @ %entry
-; SOFT-NEXT:    ldr r1, .LCPI9_1
+; SOFT-NEXT:    movs r1, #128
+; SOFT-NEXT:    revsh r1, r1
 ; SOFT-NEXT:    cmp r0, r1
 ; SOFT-NEXT:    bgt .LBB9_4
 ; SOFT-NEXT:  @ %bb.3: @ %entry
@@ -513,8 +514,6 @@ define i16 @stest_f64i16(double %x) {
 ; SOFT-NEXT:  @ %bb.5:
 ; SOFT-NEXT:  .LCPI9_0:
 ; SOFT-NEXT:    .long 32767 @ 0x7fff
-; SOFT-NEXT:  .LCPI9_1:
-; SOFT-NEXT:    .long 4294934528 @ 0xffff8000
 ;
 ; VFP2-LABEL: stest_f64i16:
 ; VFP2:       @ %bb.0: @ %entry
@@ -651,7 +650,8 @@ define i16 @stest_f32i16(float %x) {
 ; SOFT-NEXT:  @ %bb.1: @ %entry
 ; SOFT-NEXT:    mov r0, r1
 ; SOFT-NEXT:  .LBB12_2: @ %entry
-; SOFT-NEXT:    ldr r1, .LCPI12_1
+; SOFT-NEXT:    movs r1, #128
+; SOFT-NEXT:    revsh r1, r1
 ; SOFT-NEXT:    cmp r0, r1
 ; SOFT-NEXT:    bgt .LBB12_4
 ; SOFT-NEXT:  @ %bb.3: @ %entry
@@ -662,8 +662,6 @@ define i16 @stest_f32i16(float %x) {
 ; SOFT-NEXT:  @ %bb.5:
 ; SOFT-NEXT:  .LCPI12_0:
 ; SOFT-NEXT:    .long 32767 @ 0x7fff
-; SOFT-NEXT:  .LCPI12_1:
-; SOFT-NEXT:    .long 4294934528 @ 0xffff8000
 ;
 ; VFP-LABEL: stest_f32i16:
 ; VFP:       @ %bb.0: @ %entry
@@ -789,7 +787,8 @@ define i16 @stest_f16i16(half %x) {
 ; SOFT-NEXT:  @ %bb.1: @ %entry
 ; SOFT-NEXT:    mov r0, r1
 ; SOFT-NEXT:  .LBB15_2: @ %entry
-; SOFT-NEXT:    ldr r1, .LCPI15_1
+; SOFT-NEXT:    movs r1, #128
+; SOFT-NEXT:    revsh r1, r1
 ; SOFT-NEXT:    cmp r0, r1
 ; SOFT-NEXT:    bgt .LBB15_4
 ; SOFT-NEXT:  @ %bb.3: @ %entry
@@ -800,8 +799,6 @@ define i16 @stest_f16i16(half %x) {
 ; SOFT-NEXT:  @ %bb.5:
 ; SOFT-NEXT:  .LCPI15_0:
 ; SOFT-NEXT:    .long 32767 @ 0x7fff
-; SOFT-NEXT:  .LCPI15_1:
-; SOFT-NEXT:    .long 4294934528 @ 0xffff8000
 ;
 ; VFP2-LABEL: stest_f16i16:
 ; VFP2:       @ %bb.0: @ %entry
@@ -2181,7 +2178,8 @@ define i16 @stest_f64i16_mm(double %x) {
 ; SOFT-NEXT:  @ %bb.1: @ %entry
 ; SOFT-NEXT:    mov r0, r1
 ; SOFT-NEXT:  .LBB36_2: @ %entry
-; SOFT-NEXT:    ldr r1, .LCPI36_1
+; SOFT-NEXT:    movs r1, #128
+; SOFT-NEXT:    revsh r1, r1
 ; SOFT-NEXT:    cmp r0, r1
 ; SOFT-NEXT:    bgt .LBB36_4
 ; SOFT-NEXT:  @ %bb.3: @ %entry
@@ -2192,8 +2190,6 @@ define i16 @stest_f64i16_mm(double %x) {
 ; SOFT-NEXT:  @ %bb.5:
 ; SOFT-NEXT:  .LCPI36_0:
 ; SOFT-NEXT:    .long 32767 @ 0x7fff
-; SOFT-NEXT:  .LCPI36_1:
-; SOFT-NEXT:    .long 4294934528 @ 0xffff8000
 ;
 ; VFP2-LABEL: stest_f64i16_mm:
 ; VFP2:       @ %bb.0: @ %entry
@@ -2318,7 +2314,8 @@ define i16 @stest_f32i16_mm(float %x) {
 ; SOFT-NEXT:  @ %bb.1: @ %entry
 ; SOFT-NEXT:    mov r0, r1
 ; SOFT-NEXT:  .LBB39_2: @ %entry
-; SOFT-NEXT:    ldr r1, .LCPI39_1
+; SOFT-NEXT:    movs r1, #128
+; SOFT-NEXT:    revsh r1, r1
 ; SOFT-NEXT:    cmp r0, r1
 ; SOFT-NEXT:    bgt .LBB39_4
 ; SOFT-NEXT:  @ %bb.3: @ %entry
@@ -2329,8 +2326,6 @@ define i16 @stest_f32i16_mm(float %x) {
 ; SOFT-NEXT:  @ %bb.5:
 ; SOFT-NEXT:  .LCPI39_0:
 ; SOFT-NEXT:    .long 32767 @ 0x7fff
-; SOFT-NEXT:  .LCPI39_1:
-; SOFT-NEXT:    .long 4294934528 @ 0xffff8000
 ;
 ; VFP-LABEL: stest_f32i16_mm:
 ; VFP:       @ %bb.0: @ %entry
@@ -2437,7 +2432,8 @@ define i16 @stest_f16i16_mm(half %x) {
 ; SOFT-NEXT:  @ %bb.1: @ %entry
 ; SOFT-NEXT:    mov r0, r1
 ; SOFT-NEXT:  .LBB42_2: @ %entry
-; SOFT-NEXT:    ldr r1, .LCPI42_1
+; SOFT-NEXT:    movs r1, #128
+; SOFT-NEXT:    revsh r1, r1
 ; SOFT-NEXT:    cmp r0, r1
 ; SOFT-NEXT:    bgt .LBB42_4
 ; SOFT-NEXT:  @ %bb.3: @ %entry
@@ -2448,8 +2444,6 @@ define i16 @stest_f16i16_mm(half %x) {
 ; SOFT-NEXT:  @ %bb.5:
 ; SOFT-NEXT:  .LCPI42_0:
 ; SOFT-NEXT:    .long 32767 @ 0x7fff
-; SOFT-NEXT:  .LCPI42_1:
-; SOFT-NEXT:    .long 4294934528 @ 0xffff8000
 ;
 ; VFP2-LABEL: stest_f16i16_mm:
 ; VFP2:       @ %bb.0: @ %entry
@@ -3894,7 +3888,8 @@ define i32 @stest_f32i32i64(float %x) {
 ; SOFT-NEXT:  @ %bb.1: @ %entry
 ; SOFT-NEXT:    mov r0, r2
 ; SOFT-NEXT:  .LBB56_2: @ %entry
-; SOFT-NEXT:    ldr r1, .LCPI56_1
+; SOFT-NEXT:    movs r1, #128
+; SOFT-NEXT:    revsh r1, r1
 ; SOFT-NEXT:    cmp r0, r1
 ; SOFT-NEXT:    bgt .LBB56_4
 ; SOFT-NEXT:  @ %bb.3: @ %entry
@@ -3905,8 +3900,6 @@ define i32 @stest_f32i32i64(float %x) {
 ; SOFT-NEXT:  @ %bb.5:
 ; SOFT-NEXT:  .LCPI56_0:
 ; SOFT-NEXT:    .long 32767 @ 0x7fff
-; SOFT-NEXT:  .LCPI56_1:
-; SOFT-NEXT:    .long 4294934528 @ 0xffff8000
 ;
 ; VFP2-LABEL: stest_f32i32i64:
 ; VFP2:       @ %bb.0: @ %entry
@@ -3919,11 +3912,10 @@ define i32 @stest_f32i32i64(float %x) {
 ; VFP2-NEXT:    sbcs r1, r1, #0
 ; VFP2-NEXT:    it ge
 ; VFP2-NEXT:    movge r0, r2
-; VFP2-NEXT:    movw r1, #32768
+; VFP2-NEXT:    movs r1, #128
 ; VFP2-NEXT:    cmn.w r0, #32768
-; VFP2-NEXT:    movt r1, #65535
 ; VFP2-NEXT:    it le
-; VFP2-NEXT:    movle r0, r1
+; VFP2-NEXT:    revshle r0, r1
 ; VFP2-NEXT:    pop {r7, pc}
 ;
 ; FULL-LABEL: stest_f32i32i64:
@@ -3936,10 +3928,10 @@ define i32 @stest_f32i32i64(float %x) {
 ; FULL-NEXT:    subs r3, r0, r2
 ; FULL-NEXT:    sbcs r1, r1, #0
 ; FULL-NEXT:    csel r0, r0, r2, lt
-; FULL-NEXT:    movw r1, #32768
-; FULL-NEXT:    movt r1, #65535
+; FULL-NEXT:    movs r1, #128
 ; FULL-NEXT:    cmn.w r0, #32768
-; FULL-NEXT:    csel r0, r0, r1, gt
+; FULL-NEXT:    it le
+; FULL-NEXT:    revshle r0, r1
 ; FULL-NEXT:    pop {r7, pc}
 entry:
   %conv = fptosi float %x to i64

@@ -338,19 +338,16 @@ define ptr @i32_m4095(ptr %p, i32 %v) {
 define ptr @i32_m4096(ptr %p, i32 %v) {
 ; CHECK-T1-LABEL: i32_m4096:
 ; CHECK-T1:       @ %bb.0:
-; CHECK-T1-NEXT:    ldr r2, .LCPI15_0
+; CHECK-T1-NEXT:    movs r2, #240
+; CHECK-T1-NEXT:    revsh r2, r2
 ; CHECK-T1-NEXT:    str r1, [r0, r2]
 ; CHECK-T1-NEXT:    adds r0, r0, r2
 ; CHECK-T1-NEXT:    bx lr
-; CHECK-T1-NEXT:    .p2align 2
-; CHECK-T1-NEXT:  @ %bb.1:
-; CHECK-T1-NEXT:  .LCPI15_0:
-; CHECK-T1-NEXT:    .long 4294963200 @ 0xfffff000
 ;
 ; CHECK-T2-LABEL: i32_m4096:
 ; CHECK-T2:       @ %bb.0:
-; CHECK-T2-NEXT:    movw r2, #61440
-; CHECK-T2-NEXT:    movt r2, #65535
+; CHECK-T2-NEXT:    movs r2, #240
+; CHECK-T2-NEXT:    revsh r2, r2
 ; CHECK-T2-NEXT:    str r1, [r0, r2]
 ; CHECK-T2-NEXT:    sub.w r0, r0, #4096
 ; CHECK-T2-NEXT:    bx lr
@@ -755,20 +752,17 @@ define ptr @i64_m4095(ptr %p, i64 %v) {
 define ptr @i64_m4096(ptr %p, i64 %v) {
 ; CHECK-T1-LABEL: i64_m4096:
 ; CHECK-T1:       @ %bb.0:
-; CHECK-T1-NEXT:    ldr r1, .LCPI31_0
+; CHECK-T1-NEXT:    movs r1, #240
+; CHECK-T1-NEXT:    revsh r1, r1
 ; CHECK-T1-NEXT:    str r2, [r0, r1]
 ; CHECK-T1-NEXT:    adds r0, r0, r1
 ; CHECK-T1-NEXT:    str r3, [r0, #4]
 ; CHECK-T1-NEXT:    bx lr
-; CHECK-T1-NEXT:    .p2align 2
-; CHECK-T1-NEXT:  @ %bb.1:
-; CHECK-T1-NEXT:  .LCPI31_0:
-; CHECK-T1-NEXT:    .long 4294963200 @ 0xfffff000
 ;
 ; CHECK-T2-LABEL: i64_m4096:
 ; CHECK-T2:       @ %bb.0:
-; CHECK-T2-NEXT:    movw r1, #61440
-; CHECK-T2-NEXT:    movt r1, #65535
+; CHECK-T2-NEXT:    movs r1, #240
+; CHECK-T2-NEXT:    revsh r1, r1
 ; CHECK-T2-NEXT:    str r2, [r0, r1]
 ; CHECK-T2-NEXT:    sub.w r0, r0, #4096
 ; CHECK-T2-NEXT:    str r3, [r0, #4]
@@ -1363,19 +1357,16 @@ define ptr @i16_m4095(ptr %p, i16 %v) {
 define ptr @i16_m4096(ptr %p, i16 %v) {
 ; CHECK-T1-LABEL: i16_m4096:
 ; CHECK-T1:       @ %bb.0:
-; CHECK-T1-NEXT:    ldr r2, .LCPI54_0
+; CHECK-T1-NEXT:    movs r2, #240
+; CHECK-T1-NEXT:    revsh r2, r2
 ; CHECK-T1-NEXT:    strh r1, [r0, r2]
 ; CHECK-T1-NEXT:    adds r0, r0, r2
 ; CHECK-T1-NEXT:    bx lr
-; CHECK-T1-NEXT:    .p2align 2
-; CHECK-T1-NEXT:  @ %bb.1:
-; CHECK-T1-NEXT:  .LCPI54_0:
-; CHECK-T1-NEXT:    .long 4294963200 @ 0xfffff000
 ;
 ; CHECK-T2-LABEL: i16_m4096:
 ; CHECK-T2:       @ %bb.0:
-; CHECK-T2-NEXT:    movw r2, #61440
-; CHECK-T2-NEXT:    movt r2, #65535
+; CHECK-T2-NEXT:    movs r2, #240
+; CHECK-T2-NEXT:    revsh r2, r2
 ; CHECK-T2-NEXT:    strh r1, [r0, r2]
 ; CHECK-T2-NEXT:    sub.w r0, r0, #4096
 ; CHECK-T2-NEXT:    bx lr
@@ -1727,19 +1718,16 @@ define ptr @i8_m4095(ptr %p, i8 %v) {
 define ptr @i8_m4096(ptr %p, i8 %v) {
 ; CHECK-T1-LABEL: i8_m4096:
 ; CHECK-T1:       @ %bb.0:
-; CHECK-T1-NEXT:    ldr r2, .LCPI70_0
+; CHECK-T1-NEXT:    movs r2, #240
+; CHECK-T1-NEXT:    revsh r2, r2
 ; CHECK-T1-NEXT:    strb r1, [r0, r2]
 ; CHECK-T1-NEXT:    adds r0, r0, r2
 ; CHECK-T1-NEXT:    bx lr
-; CHECK-T1-NEXT:    .p2align 2
-; CHECK-T1-NEXT:  @ %bb.1:
-; CHECK-T1-NEXT:  .LCPI70_0:
-; CHECK-T1-NEXT:    .long 4294963200 @ 0xfffff000
 ;
 ; CHECK-T2-LABEL: i8_m4096:
 ; CHECK-T2:       @ %bb.0:
-; CHECK-T2-NEXT:    movw r2, #61440
-; CHECK-T2-NEXT:    movt r2, #65535
+; CHECK-T2-NEXT:    movs r2, #240
+; CHECK-T2-NEXT:    revsh r2, r2
 ; CHECK-T2-NEXT:    strb r1, [r0, r2]
 ; CHECK-T2-NEXT:    sub.w r0, r0, #4096
 ; CHECK-T2-NEXT:    bx lr

@@ -337,22 +337,24 @@ InstructionCost ARMTTIImpl::getIntImmCost(const APInt &Imm, Type *Ty,
         (ARM_AM::getSOImmVal(ZImmVal) != -1) ||
         (ARM_AM::getSOImmVal(~ZImmVal) != -1))
       return 1;
-    return ST->hasV6T2Ops() ? 2 : 3;
-  }
-  if (ST->isThumb2()) {
+  } else if (ST->isThumb2()) {
     if ((SImmVal >= 0 && SImmVal < 65536) ||
         (ARM_AM::getT2SOImmVal(ZImmVal) != -1) ||
         (ARM_AM::getT2SOImmVal(~ZImmVal) != -1))
       return 1;
-    return ST->hasV6T2Ops() ? 2 : 3;
+    if (ARM_AM::isThumbImmSwappedVal(ZImmVal))
+      return 2;
+  } else {
+    // Thumb1, any i8 imm cost 1.
+    if (Bits == 8 || (SImmVal >= 0 && SImmVal < 256))
+      return 1;
+    if ((~SImmVal < 256) || (SImmVal >= 256 && SImmVal <= 510) ||
+        ARM_AM::isThumbImmShiftedVal(ZImmVal) ||
+        (ST->hasV6Ops() && ARM_AM::isThumbImmSwappedVal(ZImmVal)))
+      return 2;
   }
-  // Thumb1, any i8 imm cost 1.
-  if (Bits == 8 || (SImmVal >= 0 && SImmVal < 256))
-    return 1;
-  if ((~SImmVal < 256) || ARM_AM::isThumbImmShiftedVal(ZImmVal))
-    return 2;
-  // Load from constantpool.
-  return 3;
+  // MOVW + MOVT or load from constantpool.
+  return ST->useMovt() ? 2 : 3;
 }
 
 // Constants smaller than 256 fit in the immediate field of

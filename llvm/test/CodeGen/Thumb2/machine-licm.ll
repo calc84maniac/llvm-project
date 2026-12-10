@@ -85,10 +85,10 @@ define zeroext i16 @t3(i8 zeroext %data, i16 zeroext %crc) nounwind readnone {
 ; CHECK-LABEL: t3:
 bb.nph:
 ; CHECK: bb.nph
-; CHECK: movw {{(r[0-9]+)|(lr)}}, #32768
-; CHECK: movs {{(r[0-9]+)|(lr)}}, #0
-; CHECK: movw [[REGISTER:(r[0-9]+)|(lr)]], #16386
-; CHECK: movt {{(r[0-9]+)|(lr)}}, #65535
+; CHECK-DAG: mov{{s|(\.w)}} [[TMP:(r[0-9]+)|(lr)]], #128
+; CHECK-DAG: revsh{{(\.w)?}} {{(r[0-9]+)|(lr)}}, [[TMP]]
+; CHECK-DAG: mov{{s|(\.w)}} {{(r[0-9]+)|(lr)}}, #0
+; CHECK-DAG: movw [[REGISTER:(r[0-9]+)|(lr)]], #16386
   br label %bb
 
 bb:                                               ; preds = %bb, %bb.nph

@@ -735,9 +735,10 @@ define i1 @t11() {
 ; THUMB1-NEXT:    bics r5, r4
 ; THUMB1-NEXT:    orrs r5, r1
 ; THUMB1-NEXT:    str r5, [sp, #4]
-; THUMB1-NEXT:    ldr r0, .LCPI10_1
-; THUMB1-NEXT:    ands r0, r5
-; THUMB1-NEXT:    subs r1, r0, #3
+; THUMB1-NEXT:    movs r0, #240
+; THUMB1-NEXT:    revsh r0, r0
+; THUMB1-NEXT:    bics r5, r0
+; THUMB1-NEXT:    subs r1, r5, #3
 ; THUMB1-NEXT:    rsbs r0, r1, #0
 ; THUMB1-NEXT:    adcs r0, r1
 ; THUMB1-NEXT:    add sp, #8
@@ -746,8 +747,6 @@ define i1 @t11() {
 ; THUMB1-NEXT:  @ %bb.1:
 ; THUMB1-NEXT:  .LCPI10_0:
 ; THUMB1-NEXT:    .long 4261412897 @ 0xfe000021
-; THUMB1-NEXT:  .LCPI10_1:
-; THUMB1-NEXT:    .long 4095 @ 0xfff
 ;
 ; THUMB2-LABEL: t11:
 ; THUMB2:       @ %bb.0: @ %entry

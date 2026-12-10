@@ -5493,6 +5493,9 @@ unsigned llvm::ConstantMaterializationCost(unsigned Val,
       return ForCodesize ? 4 : 2;
     if (ARM_AM::isThumbImmShiftedVal(Val)) // MOV + LSL
       return ForCodesize ? 4 : 2;
+    if (Subtarget->hasV6Ops() &&
+        ARM_AM::isThumbImmSwappedVal(Val)) // MOV + REVSH
+      return ForCodesize ? 4 : 2;
   } else {
     if (ARM_AM::getSOImmVal(Val) != -1) // MOV
       return ForCodesize ? 4 : 1;

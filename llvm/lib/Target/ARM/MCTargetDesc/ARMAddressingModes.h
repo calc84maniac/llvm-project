@@ -249,6 +249,29 @@ namespace ARM_AM {
     return V >> getThumbImmValShift(V);
   }
 
+  /// isThumbImmSwappedVal - Return true if the specified value can be obtained
+  /// by sign-extend byteswapping an 8-bit immediate, and is not a left-shifted
+  /// or bit-complemented 8-bit immediate.
+  inline bool isThumbImmSwappedVal(unsigned V) {
+    // The upper byte of the 8-bit imm, swapped to the low byte, is always 0.
+    // Thus, acceptable values are always a multiple of 256.
+    if ((V & 255U) != 0) {
+      return false;
+    }
+    // Accept only negative 16-bit values, excluding -256 which can be
+    // materialized via a bit-complemented immediate of 255.
+    // Positive 16-bit values of this form can always be materialized
+    // with a left-shifted 8-bit immediate.
+    return -V > 256U && -V <= 32768U;
+  }
+
+  /// getThumbImmSwappedVal - Return the 8-bit immediate to be sign-extend
+  /// byteswapped to obtain the specified value.
+  inline unsigned getThumbImmSwappedVal(unsigned V) {
+    assert(isThumbImmSwappedVal(V) &&
+           "Immediate cannot be materialized using sign-extend byteswap");
+    return (V >> 8) & 255U;
+  }
 
   /// getT2SOImmValSplat - Return the 12-bit encoded representation
   /// if the specified value can be obtained by splatting the low 8 bits

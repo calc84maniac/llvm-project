@@ -216,15 +216,16 @@ define i13 @test_signed_i13_f32(float %f) nounwind {
 ; SOFT-NEXT:    mov r5, r0
 ; SOFT-NEXT:    b .LBB2_3
 ; SOFT-NEXT:  .LBB2_2:
-; SOFT-NEXT:    ldr r5, .LCPI2_1
+; SOFT-NEXT:    movs r0, #240
+; SOFT-NEXT:    revsh r5, r0
 ; SOFT-NEXT:  .LBB2_3:
-; SOFT-NEXT:    ldr r1, .LCPI2_2
+; SOFT-NEXT:    ldr r1, .LCPI2_1
 ; SOFT-NEXT:    mov r0, r4
 ; SOFT-NEXT:    bl __aeabi_fcmpgt
 ; SOFT-NEXT:    cmp r0, #0
 ; SOFT-NEXT:    beq .LBB2_5
 ; SOFT-NEXT:  @ %bb.4:
-; SOFT-NEXT:    ldr r5, .LCPI2_3
+; SOFT-NEXT:    ldr r5, .LCPI2_2
 ; SOFT-NEXT:  .LBB2_5:
 ; SOFT-NEXT:    mov r0, r4
 ; SOFT-NEXT:    mov r1, r4
@@ -241,10 +242,8 @@ define i13 @test_signed_i13_f32(float %f) nounwind {
 ; SOFT-NEXT:  .LCPI2_0:
 ; SOFT-NEXT:    .long 3313500160 @ 0xc5800000
 ; SOFT-NEXT:  .LCPI2_1:
-; SOFT-NEXT:    .long 4294963200 @ 0xfffff000
-; SOFT-NEXT:  .LCPI2_2:
 ; SOFT-NEXT:    .long 1166012416 @ 0x457ff000
-; SOFT-NEXT:  .LCPI2_3:
+; SOFT-NEXT:  .LCPI2_2:
 ; SOFT-NEXT:    .long 4095 @ 0xfff
 ;
 ; VFP2-LABEL: test_signed_i13_f32:
@@ -311,15 +310,16 @@ define i16 @test_signed_i16_f32(float %f) nounwind {
 ; SOFT-NEXT:    mov r5, r0
 ; SOFT-NEXT:    b .LBB3_3
 ; SOFT-NEXT:  .LBB3_2:
-; SOFT-NEXT:    ldr r5, .LCPI3_0
+; SOFT-NEXT:    movs r0, #128
+; SOFT-NEXT:    revsh r5, r0
 ; SOFT-NEXT:  .LBB3_3:
-; SOFT-NEXT:    ldr r1, .LCPI3_1
+; SOFT-NEXT:    ldr r1, .LCPI3_0
 ; SOFT-NEXT:    mov r0, r4
 ; SOFT-NEXT:    bl __aeabi_fcmpgt
 ; SOFT-NEXT:    cmp r0, #0
 ; SOFT-NEXT:    beq .LBB3_5
 ; SOFT-NEXT:  @ %bb.4:
-; SOFT-NEXT:    ldr r5, .LCPI3_2
+; SOFT-NEXT:    ldr r5, .LCPI3_1
 ; SOFT-NEXT:  .LBB3_5:
 ; SOFT-NEXT:    mov r0, r4
 ; SOFT-NEXT:    mov r1, r4
@@ -334,10 +334,8 @@ define i16 @test_signed_i16_f32(float %f) nounwind {
 ; SOFT-NEXT:    .p2align 2
 ; SOFT-NEXT:  @ %bb.8:
 ; SOFT-NEXT:  .LCPI3_0:
-; SOFT-NEXT:    .long 4294934528 @ 0xffff8000
-; SOFT-NEXT:  .LCPI3_1:
 ; SOFT-NEXT:    .long 1191181824 @ 0x46fffe00
-; SOFT-NEXT:  .LCPI3_2:
+; SOFT-NEXT:  .LCPI3_1:
 ; SOFT-NEXT:    .long 32767 @ 0x7fff
 ;
 ; VFP2-LABEL: test_signed_i16_f32:
@@ -1292,9 +1290,10 @@ define i13 @test_signed_i13_f64(double %f) nounwind {
 ; SOFT-NEXT:    mov r7, r0
 ; SOFT-NEXT:    b .LBB12_3
 ; SOFT-NEXT:  .LBB12_2:
-; SOFT-NEXT:    ldr r7, .LCPI12_1
+; SOFT-NEXT:    movs r0, #240
+; SOFT-NEXT:    revsh r7, r0
 ; SOFT-NEXT:  .LBB12_3:
-; SOFT-NEXT:    ldr r3, .LCPI12_2
+; SOFT-NEXT:    ldr r3, .LCPI12_1
 ; SOFT-NEXT:    mov r0, r6
 ; SOFT-NEXT:    mov r1, r5
 ; SOFT-NEXT:    mov r2, r4
@@ -1302,7 +1301,7 @@ define i13 @test_signed_i13_f64(double %f) nounwind {
 ; SOFT-NEXT:    cmp r0, #0
 ; SOFT-NEXT:    beq .LBB12_5
 ; SOFT-NEXT:  @ %bb.4:
-; SOFT-NEXT:    ldr r7, .LCPI12_3
+; SOFT-NEXT:    ldr r7, .LCPI12_2
 ; SOFT-NEXT:  .LBB12_5:
 ; SOFT-NEXT:    mov r0, r6
 ; SOFT-NEXT:    mov r1, r5
@@ -1322,10 +1321,8 @@ define i13 @test_signed_i13_f64(double %f) nounwind {
 ; SOFT-NEXT:  .LCPI12_0:
 ; SOFT-NEXT:    .long 3232759808 @ 0xc0b00000
 ; SOFT-NEXT:  .LCPI12_1:
-; SOFT-NEXT:    .long 4294963200 @ 0xfffff000
-; SOFT-NEXT:  .LCPI12_2:
 ; SOFT-NEXT:    .long 1085275648 @ 0x40affe00
-; SOFT-NEXT:  .LCPI12_3:
+; SOFT-NEXT:  .LCPI12_2:
 ; SOFT-NEXT:    .long 4095 @ 0xfff
 ;
 ; VFP2-LABEL: test_signed_i13_f64:
@@ -1407,9 +1404,10 @@ define i16 @test_signed_i16_f64(double %f) nounwind {
 ; SOFT-NEXT:    mov r7, r0
 ; SOFT-NEXT:    b .LBB13_3
 ; SOFT-NEXT:  .LBB13_2:
-; SOFT-NEXT:    ldr r7, .LCPI13_1
+; SOFT-NEXT:    movs r0, #128
+; SOFT-NEXT:    revsh r7, r0
 ; SOFT-NEXT:  .LBB13_3:
-; SOFT-NEXT:    ldr r3, .LCPI13_2
+; SOFT-NEXT:    ldr r3, .LCPI13_1
 ; SOFT-NEXT:    mov r0, r6
 ; SOFT-NEXT:    mov r1, r5
 ; SOFT-NEXT:    mov r2, r4
@@ -1417,7 +1415,7 @@ define i16 @test_signed_i16_f64(double %f) nounwind {
 ; SOFT-NEXT:    cmp r0, #0
 ; SOFT-NEXT:    beq .LBB13_5
 ; SOFT-NEXT:  @ %bb.4:
-; SOFT-NEXT:    ldr r7, .LCPI13_3
+; SOFT-NEXT:    ldr r7, .LCPI13_2
 ; SOFT-NEXT:  .LBB13_5:
 ; SOFT-NEXT:    mov r0, r6
 ; SOFT-NEXT:    mov r1, r5
@@ -1437,10 +1435,8 @@ define i16 @test_signed_i16_f64(double %f) nounwind {
 ; SOFT-NEXT:  .LCPI13_0:
 ; SOFT-NEXT:    .long 3235905536 @ 0xc0e00000
 ; SOFT-NEXT:  .LCPI13_1:
-; SOFT-NEXT:    .long 4294934528 @ 0xffff8000
-; SOFT-NEXT:  .LCPI13_2:
 ; SOFT-NEXT:    .long 1088421824 @ 0x40dfffc0
-; SOFT-NEXT:  .LCPI13_3:
+; SOFT-NEXT:  .LCPI13_2:
 ; SOFT-NEXT:    .long 32767 @ 0x7fff
 ;
 ; VFP2-LABEL: test_signed_i16_f64:
@@ -2621,15 +2617,16 @@ define i13 @test_signed_i13_f16(half %f) nounwind {
 ; SOFT-NEXT:    mov r5, r0
 ; SOFT-NEXT:    b .LBB22_3
 ; SOFT-NEXT:  .LBB22_2:
-; SOFT-NEXT:    ldr r5, .LCPI22_1
+; SOFT-NEXT:    movs r0, #240
+; SOFT-NEXT:    revsh r5, r0
 ; SOFT-NEXT:  .LBB22_3:
-; SOFT-NEXT:    ldr r1, .LCPI22_2
+; SOFT-NEXT:    ldr r1, .LCPI22_1
 ; SOFT-NEXT:    mov r0, r4
 ; SOFT-NEXT:    bl __aeabi_fcmpgt
 ; SOFT-NEXT:    cmp r0, #0
 ; SOFT-NEXT:    beq .LBB22_5
 ; SOFT-NEXT:  @ %bb.4:
-; SOFT-NEXT:    ldr r5, .LCPI22_3
+; SOFT-NEXT:    ldr r5, .LCPI22_2
 ; SOFT-NEXT:  .LBB22_5:
 ; SOFT-NEXT:    mov r0, r4
 ; SOFT-NEXT:    mov r1, r4
@@ -2646,10 +2643,8 @@ define i13 @test_signed_i13_f16(half %f) nounwind {
 ; SOFT-NEXT:  .LCPI22_0:
 ; SOFT-NEXT:    .long 3313500160 @ 0xc5800000
 ; SOFT-NEXT:  .LCPI22_1:
-; SOFT-NEXT:    .long 4294963200 @ 0xfffff000
-; SOFT-NEXT:  .LCPI22_2:
 ; SOFT-NEXT:    .long 1166012416 @ 0x457ff000
-; SOFT-NEXT:  .LCPI22_3:
+; SOFT-NEXT:  .LCPI22_2:
 ; SOFT-NEXT:    .long 4095 @ 0xfff
 ;
 ; VFP2-LABEL: test_signed_i13_f16:
@@ -2722,15 +2717,16 @@ define i16 @test_signed_i16_f16(half %f) nounwind {
 ; SOFT-NEXT:    mov r5, r0
 ; SOFT-NEXT:    b .LBB23_3
 ; SOFT-NEXT:  .LBB23_2:
-; SOFT-NEXT:    ldr r5, .LCPI23_0
+; SOFT-NEXT:    movs r0, #128
+; SOFT-NEXT:    revsh r5, r0
 ; SOFT-NEXT:  .LBB23_3:
-; SOFT-NEXT:    ldr r1, .LCPI23_1
+; SOFT-NEXT:    ldr r1, .LCPI23_0
 ; SOFT-NEXT:    mov r0, r4
 ; SOFT-NEXT:    bl __aeabi_fcmpgt
 ; SOFT-NEXT:    cmp r0, #0
 ; SOFT-NEXT:    beq .LBB23_5
 ; SOFT-NEXT:  @ %bb.4:
-; SOFT-NEXT:    ldr r5, .LCPI23_2
+; SOFT-NEXT:    ldr r5, .LCPI23_1
 ; SOFT-NEXT:  .LBB23_5:
 ; SOFT-NEXT:    mov r0, r4
 ; SOFT-NEXT:    mov r1, r4
@@ -2745,10 +2741,8 @@ define i16 @test_signed_i16_f16(half %f) nounwind {
 ; SOFT-NEXT:    .p2align 2
 ; SOFT-NEXT:  @ %bb.8:
 ; SOFT-NEXT:  .LCPI23_0:
-; SOFT-NEXT:    .long 4294934528 @ 0xffff8000
-; SOFT-NEXT:  .LCPI23_1:
 ; SOFT-NEXT:    .long 1191181824 @ 0x46fffe00
-; SOFT-NEXT:  .LCPI23_2:
+; SOFT-NEXT:  .LCPI23_1:
 ; SOFT-NEXT:    .long 32767 @ 0x7fff
 ;
 ; VFP2-LABEL: test_signed_i16_f16:
