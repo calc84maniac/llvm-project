@@ -4,7 +4,7 @@ target datalayout = "e-m:e-p:32:32-i1:8:32-i8:8:32-i16:16:32-i64:64-v128:64:128-
 target triple = "thumbv7--linux-gnueabihf"
 
 ; CHECK-LABEL: f:
-; CHECK: bic
+; CHECK: bfc {{r[0-9]+}}, #0, #12
 define void @f(ptr nocapture %b, ptr nocapture %c, i32 %a) {
   %1 = and i32 %a, -4096
   store i32 %1, ptr %c, align 4

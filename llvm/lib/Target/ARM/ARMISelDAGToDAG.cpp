@@ -3886,23 +3886,24 @@ void ARMDAGToDAGISel::Select(SDNode *N) {
       return;
 
     // If an immediate is used in an AND node, it is possible that the immediate
-    // can be more optimally materialized when negated. If this is the case we
-    // can negate the immediate and use a BIC instead.
+    // can be more optimally materialized when inverted. If this is the case we
+    // can invert the immediate and use a BIC instead.
     auto *N1C = dyn_cast<ConstantSDNode>(N->getOperand(1));
     if (N1C && N1C->hasOneUse() && Subtarget->isThumb()) {
       uint32_t Imm = (uint32_t) N1C->getZExtValue();
 
-      // In Thumb2 mode, an AND can take a 12-bit immediate. If this
-      // immediate can be negated and fit in the immediate operand of
-      // a t2BIC, don't do any manual transform here as this can be
-      // handled by the generic ISel machinery.
+      // In Thumb2 mode, an AND can take a 12-bit modified immediate. If this
+      // immediate can be inverted and fit in the immediate operand of a t2BIC,
+      // or it can be used in a t2BFC, don't do any manual transform here as
+      // this can be handled by the generic ISel machinery.
       bool PreferImmediateEncoding =
-        Subtarget->hasThumb2() && (is_t2_so_imm(Imm) || is_t2_so_imm_not(Imm));
+        Subtarget->hasThumb2() && (is_t2_so_imm(Imm) || is_t2_so_imm_not(Imm) ||
+                                   ARM::isBitFieldInvertedMask(Imm));
       if (!PreferImmediateEncoding &&
           ConstantMaterializationCost(Imm, Subtarget) >
               ConstantMaterializationCost(~Imm, Subtarget)) {
-        // The current immediate costs more to materialize than a negated
-        // immediate, so negate the immediate and use a BIC.
+        // The current immediate costs more to materialize than an inverted
+        // immediate, so invert the immediate and use a BIC.
         SDValue NewImm = CurDAG->getConstant(~Imm, dl, MVT::i32);
         // If the new constant didn't exist before, reposition it in the topological
         // ordering so it is just before N. Otherwise, don't touch its location.
