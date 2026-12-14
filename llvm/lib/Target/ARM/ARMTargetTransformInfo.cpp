@@ -1534,7 +1534,7 @@ InstructionCost ARMTTIImpl::getArithmeticInstrCost(
   // check if a mul instruction is used in a (U/S)MLAL pattern.
   auto MulInDSPMLALPattern = [&](const Instruction *I, unsigned Opcode,
                                  Type *Ty) -> bool {
-    if (!ST->hasDSP())
+    if (!ST->hasFullDSP())
       return false;
 
     if (!I)
@@ -2083,9 +2083,9 @@ ARMTTIImpl::getIntrinsicInstrCost(const IntrinsicCostAttributes &ICA,
     Type *RetTy = ICA.getReturnType();
 
     if (auto *ITy = dyn_cast<IntegerType>(RetTy)) {
-      if (IsSigned && ST->hasDSP() && ITy->getBitWidth() == 32)
+      if (IsSigned && ST->hasBaseDSP() && ITy->getBitWidth() == 32)
         return 1; // qadd / qsub
-      if (ST->hasDSP() && (ITy->getBitWidth() == 8 || ITy->getBitWidth() == 16))
+      if (ST->hasFullDSP() && (ITy->getBitWidth() == 8 || ITy->getBitWidth() == 16))
         return 2; // uqadd16 / qadd16 / uqsub16 / qsub16 + possible extend.
       // Otherwise return the cost of expanding the node. Generally an add +
       // icmp + sel.

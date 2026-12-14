@@ -976,7 +976,7 @@ ARMTargetLowering::ARMTargetLowering(const TargetMachine &TM_,
   setOperationAction(ISD::USUBO_CARRY, MVT::i32, Custom);
   setOperationAction(ISD::SADDO_CARRY, MVT::i32, Custom);
   setOperationAction(ISD::SSUBO_CARRY, MVT::i32, Custom);
-  if (Subtarget->hasDSP()) {
+  if (Subtarget->hasFullDSP()) {
     setOperationAction(ISD::SADDSAT, MVT::i8, Custom);
     setOperationAction(ISD::SSUBSAT, MVT::i8, Custom);
     setOperationAction(ISD::SADDSAT, MVT::i16, Custom);
@@ -998,8 +998,7 @@ ARMTargetLowering::ARMTargetLowering(const TargetMachine &TM_,
     setOperationAction(ISD::UMUL_LOHI, MVT::i32, Expand);
     setOperationAction(ISD::SMUL_LOHI, MVT::i32, Expand);
   }
-  if (Subtarget->isThumb1Only() || !Subtarget->hasV6Ops()
-      || (Subtarget->isThumb2() && !Subtarget->hasDSP()))
+  if (!Subtarget->hasFullDSP())
     setOperationAction(ISD::MULHS, MVT::i32, Expand);
 
   setOperationAction(ISD::SHL_PARTS, MVT::i32, Custom);
@@ -4988,7 +4987,7 @@ SDValue ARMTargetLowering::LowerALUO(SDValue Op, SelectionDAG &DAG) const {
 static SDValue LowerADDSUBSAT(SDValue Op, SelectionDAG &DAG,
                               const ARMSubtarget *Subtarget) {
   EVT VT = Op.getValueType();
-  if (!Subtarget->hasV6Ops() || !Subtarget->hasDSP() || Subtarget->isThumb1Only())
+  if (!Subtarget->hasFullDSP())
     return SDValue();
   if (!VT.isSimple())
     return SDValue();
@@ -12903,7 +12902,7 @@ static SDValue AddCombineTo64bitMLAL(SDNode *AddeSubeNode,
   // the case, we must be doing signed multiplication and only use the higher
   // part of the result of the MLAL, furthermore the LowAddSub must be a constant
   // addition or subtraction with the value of 0x800000.
-  if (Subtarget->hasV6Ops() && Subtarget->hasDSP() && Subtarget->useMulOps() &&
+  if (Subtarget->hasFullDSP() && Subtarget->useMulOps() &&
       FinalOpc == ARMISD::SMLAL &&
       LowAddSub->getNode()->getOpcode() == ISD::Constant &&
       static_cast<ConstantSDNode *>(LowAddSub->getNode())->getZExtValue() ==
@@ -12953,7 +12952,7 @@ static SDValue AddCombineTo64bitUMAAL(SDNode *AddeNode,
   if (AddeNode->hasAnyUseOfValue(1))
     return SDValue();
 
-  if (!Subtarget->hasV6Ops() || !Subtarget->hasDSP())
+  if (!Subtarget->hasFullDSP())
     return AddCombineTo64bitMLAL(AddeNode, DCI, Subtarget);
 
   // Check that we have a glued ADDC node.
@@ -13001,7 +13000,7 @@ static SDValue AddCombineTo64bitUMAAL(SDNode *AddeNode,
 
 static SDValue PerformUMLALCombine(SDNode *N, SelectionDAG &DAG,
                                    const ARMSubtarget *Subtarget) {
-  if (!Subtarget->hasV6Ops() || !Subtarget->hasDSP())
+  if (!Subtarget->hasFullDSP())
     return SDValue();
 
   // Check that we have a pair of ADDC and ADDE as operands.
@@ -14413,9 +14412,7 @@ static SDValue PerformANDCombine(SDNode *N,
 static SDValue PerformORCombineToSMULWBT(SDNode *OR,
                                          TargetLowering::DAGCombinerInfo &DCI,
                                          const ARMSubtarget *Subtarget) {
-  if (!Subtarget->hasV6Ops() ||
-      (Subtarget->isThumb() &&
-       (!Subtarget->hasThumb2() || !Subtarget->hasDSP())))
+  if (!Subtarget->hasBaseDSP())
     return SDValue();
 
   SDValue SRL = OR->getOperand(0);
@@ -14540,7 +14537,7 @@ static SDValue PerformORCombineToBFI(SDNode *N,
         (Mask == ~Mask2)) {
       // The pack halfword instruction works better for masks that fit it,
       // so use that when it's available.
-      if (Subtarget->hasDSP() &&
+      if (Subtarget->hasFullDSP() &&
           (Mask == 0xffff || Mask == 0xffff0000))
         return SDValue();
       // 2a
@@ -14557,7 +14554,7 @@ static SDValue PerformORCombineToBFI(SDNode *N,
                (~Mask == Mask2)) {
       // The pack halfword instruction works better for masks that fit it,
       // so use that when it's available.
-      if (Subtarget->hasDSP() &&
+      if (Subtarget->hasFullDSP() &&
           (Mask2 == 0xffff || Mask2 == 0xffff0000))
         return SDValue();
       // 2b

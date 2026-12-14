@@ -350,6 +350,12 @@ public:
     else
       return hasV5TEOps();
   }
+  bool hasFullDSP() const {
+    if (isThumb())
+      return hasThumb2() && hasDSP();
+    else
+      return hasV6Ops();
+  }
 
   /// Return true if the CPU supports any kind of instruction fusion.
   bool hasFusion() const { return hasFuseAES() || hasFuseLiterals(); }

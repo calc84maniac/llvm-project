@@ -267,7 +267,7 @@ namespace {
         return false;
       }
 
-      if (!ST->hasDSP()) {
+      if (!ST->hasFullDSP()) {
         LLVM_DEBUG(dbgs() << "DSP extension not enabled: not running pass "
                              "ARMParallelDSP\n");
         return false;
