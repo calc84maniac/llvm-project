@@ -142,7 +142,7 @@ define i16 @test_bitextract_b87(b87 %src, i32 %off) {
 ; ARM-NEXT:    .pad #32
 ; ARM-NEXT:    sub sp, sp, #32
 ; ARM-NEXT:    mov r12, #0
-; ARM-NEXT:    bfc r2, #23, #9
+; ARM-NEXT:    ubfx r2, r2, #0, #23
 ; ARM-NEXT:    str r12, [sp, #28]
 ; ARM-NEXT:    str r12, [sp, #24]
 ; ARM-NEXT:    str r12, [sp, #20]
@@ -168,13 +168,13 @@ define i16 @test_bitextract_b87(b87 %src, i32 %off) {
 ; THUMB-M-NEXT:    sub sp, #32
 ; THUMB-M-NEXT:    mov.w r12, #0
 ; THUMB-M-NEXT:    strd r0, r1, [sp]
-; THUMB-M-NEXT:    ubfx r0, r3, #5, #2
+; THUMB-M-NEXT:    ubfx r0, r2, #0, #23
 ; THUMB-M-NEXT:    str.w r12, [sp, #28]
 ; THUMB-M-NEXT:    strd r12, r12, [sp, #20]
-; THUMB-M-NEXT:    bfc r2, #23, #9
-; THUMB-M-NEXT:    strd r12, r12, [sp, #12]
 ; THUMB-M-NEXT:    mov r1, sp
-; THUMB-M-NEXT:    str r2, [sp, #8]
+; THUMB-M-NEXT:    strd r12, r12, [sp, #12]
+; THUMB-M-NEXT:    str r0, [sp, #8]
+; THUMB-M-NEXT:    ubfx r0, r3, #5, #2
 ; THUMB-M-NEXT:    and r3, r3, #31
 ; THUMB-M-NEXT:    ldr.w r2, [r1, r0, lsl #2]
 ; THUMB-M-NEXT:    add.w r0, r1, r0, lsl #2
@@ -192,7 +192,7 @@ define i16 @test_bitextract_b87(b87 %src, i32 %off) {
 ; THUMB-A-NEXT:    .pad #32
 ; THUMB-A-NEXT:    sub sp, #32
 ; THUMB-A-NEXT:    mov.w r12, #0
-; THUMB-A-NEXT:    bfc r2, #23, #9
+; THUMB-A-NEXT:    ubfx r2, r2, #0, #23
 ; THUMB-A-NEXT:    str.w r12, [sp, #28]
 ; THUMB-A-NEXT:    strd r12, r12, [sp, #20]
 ; THUMB-A-NEXT:    strd r12, r12, [sp, #12]
@@ -591,7 +591,7 @@ define b87 @test_bitinsert_b87_var(b87 %base, i16 %val, i32 %off) {
 ; ARM-NEXT:    orr r1, r1, lr
 ; ARM-NEXT:    bic r2, r2, r7
 ; ARM-NEXT:    orr r2, r2, r3
-; ARM-NEXT:    bfc r2, #23, #9
+; ARM-NEXT:    ubfx r2, r2, #0, #23
 ; ARM-NEXT:    add sp, sp, #68
 ; ARM-NEXT:    pop {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 ;
@@ -652,7 +652,7 @@ define b87 @test_bitinsert_b87_var(b87 %base, i16 %val, i32 %off) {
 ; THUMB-M-NEXT:    lsl.w r3, r11, r3
 ; THUMB-M-NEXT:    bics r0, r3
 ; THUMB-M-NEXT:    orr.w r1, r1, lr
-; THUMB-M-NEXT:    bfc r2, #23, #9
+; THUMB-M-NEXT:    ubfx r2, r2, #0, #23
 ; THUMB-M-NEXT:    orrs r0, r7
 ; THUMB-M-NEXT:    add sp, #68
 ; THUMB-M-NEXT:    pop.w {r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -714,7 +714,7 @@ define b87 @test_bitinsert_b87_var(b87 %base, i16 %val, i32 %off) {
 ; THUMB-A-NEXT:    bics r0, r7
 ; THUMB-A-NEXT:    lsl.w r3, r12, r3
 ; THUMB-A-NEXT:    orr.w r1, r1, lr
-; THUMB-A-NEXT:    bfc r2, #23, #9
+; THUMB-A-NEXT:    ubfx r2, r2, #0, #23
 ; THUMB-A-NEXT:    orrs r0, r3
 ; THUMB-A-NEXT:    add sp, #68
 ; THUMB-A-NEXT:    pop.w {r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -2071,7 +2071,7 @@ define b32 @test_bitinsert_val_b21_into_b32_var(b32 %base, b21 %val, i32 %off) {
 ; ARM-LABEL: test_bitinsert_val_b21_into_b32_var:
 ; ARM:       @ %bb.0:
 ; ARM-NEXT:    movw r3, #65535
-; ARM-NEXT:    bfc r1, #21, #11
+; ARM-NEXT:    ubfx r1, r1, #0, #21
 ; ARM-NEXT:    movt r3, #31
 ; ARM-NEXT:    bic r0, r0, r3, lsl r2
 ; ARM-NEXT:    orr r0, r0, r1, lsl r2
@@ -2079,7 +2079,7 @@ define b32 @test_bitinsert_val_b21_into_b32_var(b32 %base, b21 %val, i32 %off) {
 ;
 ; THUMB-M-LABEL: test_bitinsert_val_b21_into_b32_var:
 ; THUMB-M:       @ %bb.0:
-; THUMB-M-NEXT:    bfc r1, #21, #11
+; THUMB-M-NEXT:    ubfx r1, r1, #0, #21
 ; THUMB-M-NEXT:    movw r3, #65535
 ; THUMB-M-NEXT:    movt r3, #31
 ; THUMB-M-NEXT:    lsls r1, r2
@@ -2091,7 +2091,7 @@ define b32 @test_bitinsert_val_b21_into_b32_var(b32 %base, b21 %val, i32 %off) {
 ; THUMB-A-LABEL: test_bitinsert_val_b21_into_b32_var:
 ; THUMB-A:       @ %bb.0:
 ; THUMB-A-NEXT:    movw r3, #65535
-; THUMB-A-NEXT:    bfc r1, #21, #11
+; THUMB-A-NEXT:    ubfx r1, r1, #0, #21
 ; THUMB-A-NEXT:    movt r3, #31
 ; THUMB-A-NEXT:    lsls r3, r2
 ; THUMB-A-NEXT:    bics r0, r3
@@ -2105,19 +2105,19 @@ define b32 @test_bitinsert_val_b21_into_b32_var(b32 %base, b21 %val, i32 %off) {
 define b32 @test_bitinsert_val_b21_into_b32_const_top(b32 %base, b21 %val) {
 ; ARM-LABEL: test_bitinsert_val_b21_into_b32_const_top:
 ; ARM:       @ %bb.0:
-; ARM-NEXT:    bfc r0, #11, #21
+; ARM-NEXT:    ubfx r0, r0, #0, #11
 ; ARM-NEXT:    orr r0, r0, r1, lsl #11
 ; ARM-NEXT:    bx lr
 ;
 ; THUMB-M-LABEL: test_bitinsert_val_b21_into_b32_const_top:
 ; THUMB-M:       @ %bb.0:
-; THUMB-M-NEXT:    bfc r0, #11, #21
+; THUMB-M-NEXT:    ubfx r0, r0, #0, #11
 ; THUMB-M-NEXT:    orr.w r0, r0, r1, lsl #11
 ; THUMB-M-NEXT:    bx lr
 ;
 ; THUMB-A-LABEL: test_bitinsert_val_b21_into_b32_const_top:
 ; THUMB-A:       @ %bb.0:
-; THUMB-A-NEXT:    bfc r0, #11, #21
+; THUMB-A-NEXT:    ubfx r0, r0, #0, #11
 ; THUMB-A-NEXT:    orr.w r0, r0, r1, lsl #11
 ; THUMB-A-NEXT:    bx lr
   %result = bitinsert b32 %base, b21 %val, i32 11
@@ -2132,7 +2132,7 @@ define b64 @test_bitinsert_val_b21_into_b64_var(b64 %base, b21 %val, i32 %off) {
 ; ARM-NEXT:    movw r12, #65535
 ; ARM-NEXT:    subs r5, r3, #32
 ; ARM-NEXT:    movt r12, #31
-; ARM-NEXT:    bfc r2, #21, #11
+; ARM-NEXT:    ubfx r2, r2, #0, #21
 ; ARM-NEXT:    lsl lr, r12, r3
 ; ARM-NEXT:    movwpl lr, #0
 ; ARM-NEXT:    bic lr, r0, lr
@@ -2152,7 +2152,7 @@ define b64 @test_bitinsert_val_b21_into_b64_var(b64 %base, b21 %val, i32 %off) {
 ; THUMB-M:       @ %bb.0:
 ; THUMB-M-NEXT:    .save {r4, r5, r6, lr}
 ; THUMB-M-NEXT:    push {r4, r5, r6, lr}
-; THUMB-M-NEXT:    bfc r2, #21, #11
+; THUMB-M-NEXT:    ubfx r2, r2, #0, #21
 ; THUMB-M-NEXT:    rsb.w lr, r3, #32
 ; THUMB-M-NEXT:    movw r6, #65535
 ; THUMB-M-NEXT:    subs.w r12, r3, #32
@@ -2179,7 +2179,7 @@ define b64 @test_bitinsert_val_b21_into_b64_var(b64 %base, b21 %val, i32 %off) {
 ; THUMB-A:       @ %bb.0:
 ; THUMB-A-NEXT:    .save {r4, r5, r6, lr}
 ; THUMB-A-NEXT:    push {r4, r5, r6, lr}
-; THUMB-A-NEXT:    bfc r2, #21, #11
+; THUMB-A-NEXT:    ubfx r2, r2, #0, #21
 ; THUMB-A-NEXT:    rsb.w lr, r3, #32
 ; THUMB-A-NEXT:    movw r6, #65535
 ; THUMB-A-NEXT:    subs.w r12, r3, #32

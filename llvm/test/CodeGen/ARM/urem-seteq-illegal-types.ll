@@ -41,9 +41,9 @@ define i1 @test_urem_odd(i13 %X) nounwind {
 ; ARM7:       @ %bb.0:
 ; ARM7-NEXT:    movw r1, #3277
 ; ARM7-NEXT:    movw r2, #1639
-; ARM7-NEXT:    mul r1, r0, r1
+; ARM7-NEXT:    mul r0, r0, r1
+; ARM7-NEXT:    ubfx r1, r0, #0, #13
 ; ARM7-NEXT:    mov r0, #0
-; ARM7-NEXT:    bfc r1, #13, #19
 ; ARM7-NEXT:    cmp r1, r2
 ; ARM7-NEXT:    movwlo r0, #1
 ; ARM7-NEXT:    bx lr
@@ -52,9 +52,9 @@ define i1 @test_urem_odd(i13 %X) nounwind {
 ; ARM8:       @ %bb.0:
 ; ARM8-NEXT:    movw r1, #3277
 ; ARM8-NEXT:    movw r2, #1639
-; ARM8-NEXT:    mul r1, r0, r1
+; ARM8-NEXT:    mul r0, r0, r1
+; ARM8-NEXT:    ubfx r1, r0, #0, #13
 ; ARM8-NEXT:    mov r0, #0
-; ARM8-NEXT:    bfc r1, #13, #19
 ; ARM8-NEXT:    cmp r1, r2
 ; ARM8-NEXT:    movwlo r0, #1
 ; ARM8-NEXT:    bx lr
@@ -63,9 +63,9 @@ define i1 @test_urem_odd(i13 %X) nounwind {
 ; NEON7:       @ %bb.0:
 ; NEON7-NEXT:    movw r1, #3277
 ; NEON7-NEXT:    movw r2, #1639
-; NEON7-NEXT:    mul r1, r0, r1
+; NEON7-NEXT:    mul r0, r0, r1
+; NEON7-NEXT:    ubfx r1, r0, #0, #13
 ; NEON7-NEXT:    mov r0, #0
-; NEON7-NEXT:    bfc r1, #13, #19
 ; NEON7-NEXT:    cmp r1, r2
 ; NEON7-NEXT:    movwlo r0, #1
 ; NEON7-NEXT:    bx lr
@@ -74,9 +74,9 @@ define i1 @test_urem_odd(i13 %X) nounwind {
 ; NEON8:       @ %bb.0:
 ; NEON8-NEXT:    movw r1, #3277
 ; NEON8-NEXT:    movw r2, #1639
-; NEON8-NEXT:    mul r1, r0, r1
+; NEON8-NEXT:    mul r0, r0, r1
+; NEON8-NEXT:    ubfx r1, r0, #0, #13
 ; NEON8-NEXT:    mov r0, #0
-; NEON8-NEXT:    bfc r1, #13, #19
 ; NEON8-NEXT:    cmp r1, r2
 ; NEON8-NEXT:    movwlo r0, #1
 ; NEON8-NEXT:    bx lr
@@ -285,9 +285,9 @@ define i1 @test_urem_negative_odd(i9 %X) nounwind {
 ; ARM7-LABEL: test_urem_negative_odd:
 ; ARM7:       @ %bb.0:
 ; ARM7-NEXT:    movw r1, #307
-; ARM7-NEXT:    mul r1, r0, r1
+; ARM7-NEXT:    mul r0, r0, r1
+; ARM7-NEXT:    ubfx r1, r0, #0, #9
 ; ARM7-NEXT:    mov r0, #0
-; ARM7-NEXT:    bfc r1, #9, #23
 ; ARM7-NEXT:    cmp r1, #1
 ; ARM7-NEXT:    movwhi r0, #1
 ; ARM7-NEXT:    bx lr
@@ -295,9 +295,9 @@ define i1 @test_urem_negative_odd(i9 %X) nounwind {
 ; ARM8-LABEL: test_urem_negative_odd:
 ; ARM8:       @ %bb.0:
 ; ARM8-NEXT:    movw r1, #307
-; ARM8-NEXT:    mul r1, r0, r1
+; ARM8-NEXT:    mul r0, r0, r1
+; ARM8-NEXT:    ubfx r1, r0, #0, #9
 ; ARM8-NEXT:    mov r0, #0
-; ARM8-NEXT:    bfc r1, #9, #23
 ; ARM8-NEXT:    cmp r1, #1
 ; ARM8-NEXT:    movwhi r0, #1
 ; ARM8-NEXT:    bx lr
@@ -305,9 +305,9 @@ define i1 @test_urem_negative_odd(i9 %X) nounwind {
 ; NEON7-LABEL: test_urem_negative_odd:
 ; NEON7:       @ %bb.0:
 ; NEON7-NEXT:    movw r1, #307
-; NEON7-NEXT:    mul r1, r0, r1
+; NEON7-NEXT:    mul r0, r0, r1
+; NEON7-NEXT:    ubfx r1, r0, #0, #9
 ; NEON7-NEXT:    mov r0, #0
-; NEON7-NEXT:    bfc r1, #9, #23
 ; NEON7-NEXT:    cmp r1, #1
 ; NEON7-NEXT:    movwhi r0, #1
 ; NEON7-NEXT:    bx lr
@@ -315,9 +315,9 @@ define i1 @test_urem_negative_odd(i9 %X) nounwind {
 ; NEON8-LABEL: test_urem_negative_odd:
 ; NEON8:       @ %bb.0:
 ; NEON8-NEXT:    movw r1, #307
-; NEON8-NEXT:    mul r1, r0, r1
+; NEON8-NEXT:    mul r0, r0, r1
+; NEON8-NEXT:    ubfx r1, r0, #0, #9
 ; NEON8-NEXT:    mov r0, #0
-; NEON8-NEXT:    bfc r1, #9, #23
 ; NEON8-NEXT:    cmp r1, #1
 ; NEON8-NEXT:    movwhi r0, #1
 ; NEON8-NEXT:    bx lr

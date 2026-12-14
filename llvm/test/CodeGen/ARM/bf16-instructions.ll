@@ -1379,14 +1379,14 @@ define bfloat @test_fabs(bfloat %a) #0 {
 ; CHECK-CVT-LABEL: test_fabs:
 ; CHECK-CVT:       @ %bb.0:
 ; CHECK-CVT-NEXT:    vmov r0, s0
-; CHECK-CVT-NEXT:    bfc r0, #15, #17
+; CHECK-CVT-NEXT:    ubfx r0, r0, #0, #15
 ; CHECK-CVT-NEXT:    vmov s0, r0
 ; CHECK-CVT-NEXT:    bx lr
 ;
 ; CHECK-NOFP16-LABEL: test_fabs:
 ; CHECK-NOFP16:       @ %bb.0:
 ; CHECK-NOFP16-NEXT:    vmov r0, s0
-; CHECK-NOFP16-NEXT:    bfc r0, #15, #17
+; CHECK-NOFP16-NEXT:    ubfx r0, r0, #0, #15
 ; CHECK-NOFP16-NEXT:    vmov s0, r0
 ; CHECK-NOFP16-NEXT:    bx lr
 ;
@@ -1578,7 +1578,7 @@ define bfloat @test_copysign_f32(bfloat %a, float %b) #0 {
 ; CHECK-CVT-NEXT:    vmov r0, s0
 ; CHECK-CVT-NEXT:    vmov r1, s1
 ; CHECK-CVT-NEXT:    and r1, r1, #-2147483648
-; CHECK-CVT-NEXT:    bfc r0, #15, #17
+; CHECK-CVT-NEXT:    ubfx r0, r0, #0, #15
 ; CHECK-CVT-NEXT:    orr r0, r0, r1, lsr #16
 ; CHECK-CVT-NEXT:    vmov s0, r0
 ; CHECK-CVT-NEXT:    bx lr
@@ -1626,7 +1626,7 @@ define bfloat @test_copysign_f64(bfloat %a, double %b) #0 {
 ; CHECK-CVT-NEXT:    vmov r0, s0
 ; CHECK-CVT-NEXT:    vmov r1, r2, d1
 ; CHECK-CVT-NEXT:    and r1, r2, #-2147483648
-; CHECK-CVT-NEXT:    bfc r0, #15, #17
+; CHECK-CVT-NEXT:    ubfx r0, r0, #0, #15
 ; CHECK-CVT-NEXT:    orr r0, r0, r1, lsr #16
 ; CHECK-CVT-NEXT:    vmov s0, r0
 ; CHECK-CVT-NEXT:    bx lr
@@ -1676,7 +1676,7 @@ define float @test_copysign_extended(bfloat %a, bfloat %b) #0 {
 ; CHECK-CVT-NEXT:    vmov r0, s0
 ; CHECK-CVT-NEXT:    vmov r1, s1
 ; CHECK-CVT-NEXT:    and r1, r1, #32768
-; CHECK-CVT-NEXT:    bfc r0, #15, #17
+; CHECK-CVT-NEXT:    ubfx r0, r0, #0, #15
 ; CHECK-CVT-NEXT:    orr r0, r0, r1
 ; CHECK-CVT-NEXT:    lsl r0, r0, #16
 ; CHECK-CVT-NEXT:    vmov s0, r0

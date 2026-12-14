@@ -51,39 +51,39 @@ define i37 @fshl_i37(i37 %x, i37 %y, i37 %z) {
 ; SCALAR-NEXT:    push {r4, r5, r6, lr}
 ; SCALAR-NEXT:    ldr r12, [sp, #16]
 ; SCALAR-NEXT:    lsl r3, r3, #27
-; SCALAR-NEXT:    ldr r5, [sp, #20]
+; SCALAR-NEXT:    ldr r6, [sp, #20]
 ; SCALAR-NEXT:    orr r3, r3, r2, lsr #5
-; SCALAR-NEXT:    mov r6, #31
 ; SCALAR-NEXT:    lsr lr, r12, #18
-; SCALAR-NEXT:    bfc r12, #18, #14
-; SCALAR-NEXT:    orr r4, lr, r5, lsl #14
-; SCALAR-NEXT:    and r5, r5, #16
-; SCALAR-NEXT:    bfc r4, #18, #14
-; SCALAR-NEXT:    sub r4, r12, r4
-; SCALAR-NEXT:    add r5, r4, r5, lsr #4
-; SCALAR-NEXT:    movw r4, #37197
-; SCALAR-NEXT:    add r5, r5, #2
-; SCALAR-NEXT:    movt r4, #47823
-; SCALAR-NEXT:    add r5, r5, #524288
-; SCALAR-NEXT:    umull r4, r12, r5, r4
-; SCALAR-NEXT:    sub r4, r5, r12
-; SCALAR-NEXT:    add r4, r12, r4, lsr #1
-; SCALAR-NEXT:    lsr r12, r4, #5
+; SCALAR-NEXT:    ubfx r5, r12, #0, #18
+; SCALAR-NEXT:    orr r4, lr, r6, lsl #14
+; SCALAR-NEXT:    and r6, r6, #16
+; SCALAR-NEXT:    ubfx r4, r4, #0, #18
+; SCALAR-NEXT:    sub r5, r5, r4
+; SCALAR-NEXT:    add r6, r5, r6, lsr #4
+; SCALAR-NEXT:    movw r5, #37197
+; SCALAR-NEXT:    add r6, r6, #2
+; SCALAR-NEXT:    movt r5, #47823
+; SCALAR-NEXT:    add r6, r6, #524288
+; SCALAR-NEXT:    umull r5, r4, r6, r5
+; SCALAR-NEXT:    sub r5, r6, r4
+; SCALAR-NEXT:    add r5, r4, r5, lsr #1
 ; SCALAR-NEXT:    mov r4, #37
-; SCALAR-NEXT:    mls r5, r12, r4, r5
-; SCALAR-NEXT:    mov r4, r0
-; SCALAR-NEXT:    tst r5, #32
-; SCALAR-NEXT:    and r12, r5, #31
-; SCALAR-NEXT:    movne r4, r3
+; SCALAR-NEXT:    lsr r5, r5, #5
+; SCALAR-NEXT:    mls r6, r5, r4, r6
+; SCALAR-NEXT:    mov r4, #31
+; SCALAR-NEXT:    mov r5, r0
+; SCALAR-NEXT:    tst r6, #32
+; SCALAR-NEXT:    and lr, r6, #31
+; SCALAR-NEXT:    movne r5, r3
 ; SCALAR-NEXT:    lslne r3, r2, #27
-; SCALAR-NEXT:    bic r5, r6, r5
+; SCALAR-NEXT:    bic r4, r4, r6
 ; SCALAR-NEXT:    movne r1, r0
 ; SCALAR-NEXT:    lsr r2, r3, #1
-; SCALAR-NEXT:    lsl lr, r4, r12
-; SCALAR-NEXT:    lsl r0, r1, r12
-; SCALAR-NEXT:    lsr r1, r4, #1
-; SCALAR-NEXT:    orr r2, lr, r2, lsr r5
-; SCALAR-NEXT:    orr r1, r0, r1, lsr r5
+; SCALAR-NEXT:    lsl r12, r5, lr
+; SCALAR-NEXT:    lsl r0, r1, lr
+; SCALAR-NEXT:    lsr r1, r5, #1
+; SCALAR-NEXT:    orr r2, r12, r2, lsr r4
+; SCALAR-NEXT:    orr r1, r0, r1, lsr r4
 ; SCALAR-NEXT:    mov r0, r2
 ; SCALAR-NEXT:    pop {r4, r5, r6, pc}
 ;
@@ -97,35 +97,35 @@ define i37 @fshl_i37(i37 %x, i37 %y, i37 %z) {
 ; NEON-NEXT:    orr r3, r3, r2, lsr #5
 ; NEON-NEXT:    mov r6, #31
 ; NEON-NEXT:    lsr r4, r12, #18
-; NEON-NEXT:    bfc r12, #18, #14
 ; NEON-NEXT:    orr r4, r4, lr, lsl #14
-; NEON-NEXT:    bfc r4, #18, #14
-; NEON-NEXT:    sub r12, r12, r4
+; NEON-NEXT:    ubfx r5, r4, #0, #18
+; NEON-NEXT:    ubfx r4, r12, #0, #18
+; NEON-NEXT:    sub r5, r4, r5
 ; NEON-NEXT:    and r4, lr, #16
-; NEON-NEXT:    add r4, r12, r4, lsr #4
-; NEON-NEXT:    add r4, r4, #2
-; NEON-NEXT:    add r12, r4, #524288
+; NEON-NEXT:    add r5, r5, r4, lsr #4
 ; NEON-NEXT:    movw r4, #37197
+; NEON-NEXT:    add r5, r5, #2
 ; NEON-NEXT:    movt r4, #47823
-; NEON-NEXT:    umull r4, lr, r12, r4
-; NEON-NEXT:    sub r4, r12, lr
-; NEON-NEXT:    add r4, lr, r4, lsr #1
-; NEON-NEXT:    lsr lr, r4, #5
+; NEON-NEXT:    add r5, r5, #524288
+; NEON-NEXT:    umull r4, r12, r5, r4
+; NEON-NEXT:    sub r4, r5, r12
+; NEON-NEXT:    add r4, r12, r4, lsr #1
+; NEON-NEXT:    lsr r12, r4, #5
 ; NEON-NEXT:    mov r4, #37
-; NEON-NEXT:    mls r12, lr, r4, r12
+; NEON-NEXT:    mls r5, r12, r4, r5
 ; NEON-NEXT:    mov r4, r0
-; NEON-NEXT:    tst r12, #32
-; NEON-NEXT:    and lr, r12, #31
+; NEON-NEXT:    tst r5, #32
+; NEON-NEXT:    and r12, r5, #31
 ; NEON-NEXT:    movne r4, r3
 ; NEON-NEXT:    lslne r3, r2, #27
-; NEON-NEXT:    bic r6, r6, r12
+; NEON-NEXT:    bic r5, r6, r5
 ; NEON-NEXT:    movne r1, r0
 ; NEON-NEXT:    lsr r2, r3, #1
-; NEON-NEXT:    lsl r5, r4, lr
-; NEON-NEXT:    lsl r0, r1, lr
+; NEON-NEXT:    lsl lr, r4, r12
+; NEON-NEXT:    lsl r0, r1, r12
 ; NEON-NEXT:    lsr r1, r4, #1
-; NEON-NEXT:    orr r2, r5, r2, lsr r6
-; NEON-NEXT:    orr r1, r0, r1, lsr r6
+; NEON-NEXT:    orr r2, lr, r2, lsr r5
+; NEON-NEXT:    orr r1, r0, r1, lsr r5
 ; NEON-NEXT:    mov r0, r2
 ; NEON-NEXT:    pop {r4, r5, r6, pc}
   %f = call i37 @llvm.fshl.i37(i37 %x, i37 %y, i37 %z)
@@ -255,46 +255,46 @@ declare i37 @llvm.fshr.i37(i37, i37, i37)
 define i37 @fshr_i37(i37 %x, i37 %y, i37 %z) {
 ; SCALAR-LABEL: fshr_i37:
 ; SCALAR:       @ %bb.0:
-; SCALAR-NEXT:    .save {r4, r5, r11, lr}
-; SCALAR-NEXT:    push {r4, r5, r11, lr}
+; SCALAR-NEXT:    .save {r4, r5, r6, lr}
+; SCALAR-NEXT:    push {r4, r5, r6, lr}
 ; SCALAR-NEXT:    ldr r12, [sp, #16]
 ; SCALAR-NEXT:    lsl r3, r3, #27
-; SCALAR-NEXT:    ldr r5, [sp, #20]
+; SCALAR-NEXT:    ldr r6, [sp, #20]
 ; SCALAR-NEXT:    orr r3, r3, r2, lsr #5
 ; SCALAR-NEXT:    lsr lr, r12, #18
-; SCALAR-NEXT:    bfc r12, #18, #14
-; SCALAR-NEXT:    orr r4, lr, r5, lsl #14
-; SCALAR-NEXT:    and r5, r5, #16
-; SCALAR-NEXT:    bfc r4, #18, #14
-; SCALAR-NEXT:    sub r4, r12, r4
-; SCALAR-NEXT:    add r5, r4, r5, lsr #4
-; SCALAR-NEXT:    movw r4, #37197
-; SCALAR-NEXT:    add r5, r5, #2
-; SCALAR-NEXT:    movt r4, #47823
-; SCALAR-NEXT:    add r5, r5, #524288
-; SCALAR-NEXT:    umull r4, r12, r5, r4
-; SCALAR-NEXT:    sub r4, r5, r12
-; SCALAR-NEXT:    add r4, r12, r4, lsr #1
-; SCALAR-NEXT:    lsr r12, r4, #5
+; SCALAR-NEXT:    ubfx r5, r12, #0, #18
+; SCALAR-NEXT:    orr r4, lr, r6, lsl #14
+; SCALAR-NEXT:    and r6, r6, #16
+; SCALAR-NEXT:    ubfx r4, r4, #0, #18
+; SCALAR-NEXT:    sub r5, r5, r4
+; SCALAR-NEXT:    add r6, r5, r6, lsr #4
+; SCALAR-NEXT:    movw r5, #37197
+; SCALAR-NEXT:    add r6, r6, #2
+; SCALAR-NEXT:    movt r5, #47823
+; SCALAR-NEXT:    add r6, r6, #524288
+; SCALAR-NEXT:    umull r5, r4, r6, r5
+; SCALAR-NEXT:    sub r5, r6, r4
+; SCALAR-NEXT:    add r5, r4, r5, lsr #1
 ; SCALAR-NEXT:    mov r4, #37
-; SCALAR-NEXT:    mls r5, r12, r4, r5
-; SCALAR-NEXT:    mov r4, #31
-; SCALAR-NEXT:    add lr, r5, #27
-; SCALAR-NEXT:    bic r12, r4, lr
-; SCALAR-NEXT:    tst lr, #32
+; SCALAR-NEXT:    lsr r5, r5, #5
+; SCALAR-NEXT:    mls r6, r5, r4, r6
 ; SCALAR-NEXT:    mov r4, r0
-; SCALAR-NEXT:    moveq r1, r0
+; SCALAR-NEXT:    mov r5, #31
+; SCALAR-NEXT:    add r6, r6, #27
+; SCALAR-NEXT:    tst r6, #32
+; SCALAR-NEXT:    bic r12, r5, r6
 ; SCALAR-NEXT:    moveq r4, r3
-; SCALAR-NEXT:    lsleq r3, r2, #27
-; SCALAR-NEXT:    and r2, lr, #31
+; SCALAR-NEXT:    and r6, r6, #31
 ; SCALAR-NEXT:    lsl r5, r4, #1
+; SCALAR-NEXT:    moveq r1, r0
+; SCALAR-NEXT:    lsleq r3, r2, #27
 ; SCALAR-NEXT:    lsl r0, r1, #1
 ; SCALAR-NEXT:    lsl r5, r5, r12
-; SCALAR-NEXT:    orr r3, r5, r3, lsr r2
+; SCALAR-NEXT:    orr r2, r5, r3, lsr r6
 ; SCALAR-NEXT:    lsl r0, r0, r12
-; SCALAR-NEXT:    orr r1, r0, r4, lsr r2
-; SCALAR-NEXT:    mov r0, r3
-; SCALAR-NEXT:    pop {r4, r5, r11, pc}
+; SCALAR-NEXT:    orr r1, r0, r4, lsr r6
+; SCALAR-NEXT:    mov r0, r2
+; SCALAR-NEXT:    pop {r4, r5, r6, pc}
 ;
 ; NEON-LABEL: fshr_i37:
 ; NEON:       @ %bb.0:
@@ -305,36 +305,36 @@ define i37 @fshr_i37(i37 %x, i37 %y, i37 %z) {
 ; NEON-NEXT:    ldr lr, [sp, #20]
 ; NEON-NEXT:    orr r3, r3, r2, lsr #5
 ; NEON-NEXT:    lsr r4, r12, #18
-; NEON-NEXT:    bfc r12, #18, #14
 ; NEON-NEXT:    orr r4, r4, lr, lsl #14
-; NEON-NEXT:    bfc r4, #18, #14
-; NEON-NEXT:    sub r12, r12, r4
+; NEON-NEXT:    ubfx r5, r4, #0, #18
+; NEON-NEXT:    ubfx r4, r12, #0, #18
+; NEON-NEXT:    sub r5, r4, r5
 ; NEON-NEXT:    and r4, lr, #16
-; NEON-NEXT:    add r4, r12, r4, lsr #4
-; NEON-NEXT:    add r4, r4, #2
-; NEON-NEXT:    add r12, r4, #524288
+; NEON-NEXT:    add r5, r5, r4, lsr #4
 ; NEON-NEXT:    movw r4, #37197
+; NEON-NEXT:    add r5, r5, #2
 ; NEON-NEXT:    movt r4, #47823
-; NEON-NEXT:    umull r4, lr, r12, r4
-; NEON-NEXT:    sub r4, r12, lr
-; NEON-NEXT:    add r4, lr, r4, lsr #1
-; NEON-NEXT:    lsr lr, r4, #5
+; NEON-NEXT:    add r5, r5, #524288
+; NEON-NEXT:    umull r4, r12, r5, r4
+; NEON-NEXT:    sub r4, r5, r12
+; NEON-NEXT:    add r4, r12, r4, lsr #1
+; NEON-NEXT:    lsr r12, r4, #5
 ; NEON-NEXT:    mov r4, #37
-; NEON-NEXT:    mls r4, lr, r4, r12
-; NEON-NEXT:    add r12, r4, #27
+; NEON-NEXT:    mls r5, r12, r4, r5
 ; NEON-NEXT:    mov r4, #31
-; NEON-NEXT:    bic lr, r4, r12
-; NEON-NEXT:    tst r12, #32
+; NEON-NEXT:    add lr, r5, #27
+; NEON-NEXT:    bic r12, r4, lr
+; NEON-NEXT:    tst lr, #32
 ; NEON-NEXT:    mov r4, r0
 ; NEON-NEXT:    moveq r1, r0
 ; NEON-NEXT:    moveq r4, r3
 ; NEON-NEXT:    lsleq r3, r2, #27
-; NEON-NEXT:    and r2, r12, #31
+; NEON-NEXT:    and r2, lr, #31
 ; NEON-NEXT:    lsl r5, r4, #1
 ; NEON-NEXT:    lsl r0, r1, #1
-; NEON-NEXT:    lsl r5, r5, lr
+; NEON-NEXT:    lsl r5, r5, r12
 ; NEON-NEXT:    orr r3, r5, r3, lsr r2
-; NEON-NEXT:    lsl r0, r0, lr
+; NEON-NEXT:    lsl r0, r0, r12
 ; NEON-NEXT:    orr r1, r0, r4, lsr r2
 ; NEON-NEXT:    mov r0, r3
 ; NEON-NEXT:    pop {r4, r5, r11, pc}

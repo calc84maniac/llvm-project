@@ -698,8 +698,7 @@ define i1 @t11() {
 ; ARMT2-NEXT:    bfi r1, r0, #0, #12
 ; ARMT2-NEXT:    mov r0, #10
 ; ARMT2-NEXT:    bfi r1, r0, #12, #13
-; ARMT2-NEXT:    mov r0, r1
-; ARMT2-NEXT:    bfc r0, #12, #20
+; ARMT2-NEXT:    ubfx r0, r1, #0, #12
 ; ARMT2-NEXT:    umull r2, r3, r0, r2
 ; ARMT2-NEXT:    add r2, r3, r3, lsl #2
 ; ARMT2-NEXT:    sub r0, r0, r2, lsl #1
@@ -759,9 +758,8 @@ define i1 @t11() {
 ; THUMB2-NEXT:    bfi r1, r0, #0, #12
 ; THUMB2-NEXT:    movs r0, #10
 ; THUMB2-NEXT:    bfi r1, r0, #12, #13
-; THUMB2-NEXT:    mov r0, r1
 ; THUMB2-NEXT:    movt r2, #6553
-; THUMB2-NEXT:    bfc r0, #12, #20
+; THUMB2-NEXT:    ubfx r0, r1, #0, #12
 ; THUMB2-NEXT:    umull r2, r3, r0, r2
 ; THUMB2-NEXT:    add.w r2, r3, r3, lsl #2
 ; THUMB2-NEXT:    sub.w r0, r0, r2, lsl #1

@@ -19,7 +19,7 @@ define i32 @f2(i32 %a) {
 ; 4095 = 0x00000fff
 define i32 @f3(i32 %a) {
 ; CHECK-LABEL: f3:
-; CHECK: bfc
+; CHECK: ubfx
     %tmp = and i32 %a, 4095
     ret i32 %tmp
 }

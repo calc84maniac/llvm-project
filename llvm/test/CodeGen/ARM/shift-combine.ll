@@ -663,14 +663,14 @@ define arm_aapcscc void @test_shift16_mask15(ptr nocapture %p) {
 ; CHECK-COMMON-LABEL: test_shift16_mask15:
 ; CHECK-COMMON:       @ %bb.0: @ %entry
 ; CHECK-COMMON-NEXT:    ldrh r1, [r0, #2]
-; CHECK-COMMON-NEXT:    bfc r1, #15, #17
+; CHECK-COMMON-NEXT:    ubfx r1, r1, #0, #15
 ; CHECK-COMMON-NEXT:    str r1, [r0]
 ; CHECK-COMMON-NEXT:    bx lr
 ;
 ; CHECK-BE-LABEL: test_shift16_mask15:
 ; CHECK-BE:       @ %bb.0: @ %entry
 ; CHECK-BE-NEXT:    ldrh r1, [r0]
-; CHECK-BE-NEXT:    bfc r1, #15, #17
+; CHECK-BE-NEXT:    ubfx r1, r1, #0, #15
 ; CHECK-BE-NEXT:    str r1, [r0]
 ; CHECK-BE-NEXT:    bx lr
 ;

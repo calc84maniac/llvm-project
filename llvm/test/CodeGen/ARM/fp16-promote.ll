@@ -1599,7 +1599,7 @@ define void @test_fma(ptr %p, ptr %q, ptr %r) #0 {
 define void @test_fabs(ptr %p) {
 ; CHECK-ALL-LABEL: test_fabs:
 ; CHECK-ALL:         ldrh r1, [r0]
-; CHECK-ALL-NEXT:    bfc r1, #15, #17
+; CHECK-ALL-NEXT:    ubfx r1, r1, #0, #15
 ; CHECK-ALL-NEXT:    strh r1, [r0]
 ; CHECK-ALL-NEXT:    bx lr
   %a = load half, ptr %p, align 2
@@ -1817,7 +1817,7 @@ define void @test_copysign(ptr %p, ptr %q) #0 {
 ; CHECK-ALL:         ldrh r2, [r0]
 ; CHECK-ALL-NEXT:    ldrh r1, [r1]
 ; CHECK-ALL-NEXT:    and r1, r1, #32768
-; CHECK-ALL-NEXT:    bfc r2, #15, #17
+; CHECK-ALL-NEXT:    ubfx r2, r2, #0, #15
 ; CHECK-ALL-NEXT:    orr r1, r2, r1
 ; CHECK-ALL-NEXT:    strh r1, [r0]
 ; CHECK-ALL-NEXT:    bx lr

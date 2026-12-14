@@ -2889,7 +2889,7 @@ class T2TwoRegBitFI<dag oops, dag iops, InstrItinClass itin,
   let Inst{19-16} = Rn;
 }
 
-let Constraints = "$src = $Rd" in
+let Constraints = "$src = $Rd", AddedComplexity = -2 in
 def t2BFC : T2BitFI<(outs rGPR:$Rd), (ins rGPR:$src, bf_inv_mask_imm:$imm),
                 IIC_iUNAsi, "bfc", "\t$Rd, $imm",
                 [(set rGPR:$Rd, (and rGPR:$src, bf_inv_mask_imm:$imm))]>, Sched<[WriteALU]> {
@@ -4917,6 +4917,11 @@ def : T2Pat<(add rGPR:$Rn, (sext_inreg rGPR:$Rm, i8)),
 def : T2Pat<(add rGPR:$Rn, (sext_inreg rGPR:$Rm, i16)),
             (t2SXTAH rGPR:$Rn, rGPR:$Rm, 0)>,
            Requires<[HasDSP, IsThumb2]>;
+
+// UBFX with no shift, prefer over BFC but not over AND/BIC
+let AddedComplexity = -1 in
+def : T2Pat<(and rGPR:$Src, ubf_low_mask_imm:$Imm),
+            (t2UBFX rGPR:$Src, 0, (ubf_low_mask_XFORM imm:$Imm))>;
 
 // Atomic load/store patterns
 def : T2Pat<(atomic_load_azext_8   t2addrmode_imm12:$addr),

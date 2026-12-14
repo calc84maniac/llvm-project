@@ -16,10 +16,10 @@ define i32 @f2(i32 %a) {
     ret i32 %tmp
 }
 
-; 4095 = 0x00000fff
+; 4095 = 0x00000fff         implementable w/ UBFX
 define i32 @f3(i32 %a) {
 ; CHECK-LABEL: f3:
-; CHECK: bfc r
+; CHECK: ubfx r
     %tmp = and i32 %a, 4095
     ret i32 %tmp
 }
@@ -27,6 +27,7 @@ define i32 @f3(i32 %a) {
 ; 2147483646 = 0x7ffffffe   not implementable w/ BFC
 define i32 @f4(i32 %a) {
 ; CHECK-LABEL: f4:
+; CHECK-NOT: bfc r
     %tmp = and i32 %a, 2147483646
     ret i32 %tmp
 }

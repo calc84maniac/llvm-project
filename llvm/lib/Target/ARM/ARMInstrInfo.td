@@ -1222,6 +1222,16 @@ def bf_inv_mask_imm : Operand<i32>,
   }];
 }
 
+/// ubf_low_mask_imm predicate - An AND mask of the low bits of a value.
+def ubf_low_mask_imm : IntImmLeaf<i32, [{
+  return Imm.isMask();
+}]>;
+
+def ubf_low_mask_XFORM: SDNodeXForm<imm, [{
+  return CurDAG->getTargetConstant((int)N->getAPIntValue().getActiveBits() - 1,
+                                   SDLoc(N), MVT::i32);
+}]>;
+
 def imm1_32_XFORM: SDNodeXForm<imm, [{
   return CurDAG->getTargetConstant((int)N->getZExtValue() - 1, SDLoc(N),
                                    MVT::i32);
@@ -4342,6 +4352,7 @@ defm BIC   : AsI1_bin_irs<0b1110, "bic",
 // like in the actual instruction encoding. The complexity of mapping the mask
 // to the lsb/msb pair should be handled by ISel, not encapsulated in the
 // instruction description.
+let AddedComplexity = -2 in
 def BFC    : I<(outs GPR:$Rd), (ins GPR:$src, bf_inv_mask_imm:$imm),
                AddrMode1, 4, IndexModeNone, DPFrm, IIC_iUNAsi,
                "bfc", "\t$Rd, $imm", "$src = $Rd",
@@ -6359,6 +6370,11 @@ def : ARMV6Pat<(add GPR:$Rn, (sext_inreg GPRnopc:$Rm, i8)),
                (SXTAB GPR:$Rn, GPRnopc:$Rm, 0)>;
 def : ARMV6Pat<(add GPR:$Rn, (sext_inreg GPRnopc:$Rm, i16)),
                (SXTAH GPR:$Rn, GPRnopc:$Rm, 0)>;
+
+// UBFX with no shift, prefer over BFC but not over AND/BIC
+let AddedComplexity = -1 in
+def : ARMV6T2Pat<(and GPR:$Src, ubf_low_mask_imm:$Imm),
+                 (UBFX GPR:$Src, 0, (ubf_low_mask_XFORM imm:$Imm))>;
 
 // Atomic load/store patterns
 def : ARMPat<(atomic_load_azext_8 ldst_so_reg:$src),

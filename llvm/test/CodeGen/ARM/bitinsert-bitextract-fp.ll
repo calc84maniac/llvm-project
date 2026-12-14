@@ -95,7 +95,7 @@ define float @test_bitextract_float_b87_var(b87 %src, i32 %off) {
 ; ARM-NEXT:    .pad #32
 ; ARM-NEXT:    sub sp, sp, #32
 ; ARM-NEXT:    mov r12, #0
-; ARM-NEXT:    bfc r2, #23, #9
+; ARM-NEXT:    ubfx r2, r2, #0, #23
 ; ARM-NEXT:    str r12, [sp, #28]
 ; ARM-NEXT:    str r12, [sp, #24]
 ; ARM-NEXT:    str r12, [sp, #20]
@@ -121,13 +121,13 @@ define float @test_bitextract_float_b87_var(b87 %src, i32 %off) {
 ; THUMB-M-NEXT:    sub sp, #32
 ; THUMB-M-NEXT:    mov.w r12, #0
 ; THUMB-M-NEXT:    strd r0, r1, [sp]
-; THUMB-M-NEXT:    ubfx r0, r3, #5, #2
+; THUMB-M-NEXT:    ubfx r0, r2, #0, #23
 ; THUMB-M-NEXT:    str.w r12, [sp, #28]
 ; THUMB-M-NEXT:    strd r12, r12, [sp, #20]
-; THUMB-M-NEXT:    bfc r2, #23, #9
-; THUMB-M-NEXT:    strd r12, r12, [sp, #12]
 ; THUMB-M-NEXT:    mov r1, sp
-; THUMB-M-NEXT:    str r2, [sp, #8]
+; THUMB-M-NEXT:    strd r12, r12, [sp, #12]
+; THUMB-M-NEXT:    str r0, [sp, #8]
+; THUMB-M-NEXT:    ubfx r0, r3, #5, #2
 ; THUMB-M-NEXT:    and r3, r3, #31
 ; THUMB-M-NEXT:    ldr.w r2, [r1, r0, lsl #2]
 ; THUMB-M-NEXT:    add.w r0, r1, r0, lsl #2
@@ -145,7 +145,7 @@ define float @test_bitextract_float_b87_var(b87 %src, i32 %off) {
 ; THUMB-A-NEXT:    .pad #32
 ; THUMB-A-NEXT:    sub sp, #32
 ; THUMB-A-NEXT:    mov.w r12, #0
-; THUMB-A-NEXT:    bfc r2, #23, #9
+; THUMB-A-NEXT:    ubfx r2, r2, #0, #23
 ; THUMB-A-NEXT:    str.w r12, [sp, #28]
 ; THUMB-A-NEXT:    strd r12, r12, [sp, #20]
 ; THUMB-A-NEXT:    strd r12, r12, [sp, #12]
@@ -658,7 +658,7 @@ define b87 @test_bitinsert_float_b87_var(b87 %base, float %val, i32 %off) {
 ; ARM-NEXT:    orr r1, r1, lr
 ; ARM-NEXT:    bic r2, r2, r7
 ; ARM-NEXT:    orr r2, r2, r3
-; ARM-NEXT:    bfc r2, #23, #9
+; ARM-NEXT:    ubfx r2, r2, #0, #23
 ; ARM-NEXT:    add sp, sp, #68
 ; ARM-NEXT:    pop {r4, r5, r6, r7, r8, r9, r10, r11, pc}
 ;
@@ -717,7 +717,7 @@ define b87 @test_bitinsert_float_b87_var(b87 %base, float %val, i32 %off) {
 ; THUMB-M-NEXT:    lsl.w r3, r11, r3
 ; THUMB-M-NEXT:    bics r0, r3
 ; THUMB-M-NEXT:    orr.w r1, r1, lr
-; THUMB-M-NEXT:    bfc r2, #23, #9
+; THUMB-M-NEXT:    ubfx r2, r2, #0, #23
 ; THUMB-M-NEXT:    orrs r0, r7
 ; THUMB-M-NEXT:    add sp, #68
 ; THUMB-M-NEXT:    pop.w {r4, r5, r6, r7, r8, r9, r10, r11, pc}
@@ -777,7 +777,7 @@ define b87 @test_bitinsert_float_b87_var(b87 %base, float %val, i32 %off) {
 ; THUMB-A-NEXT:    bics r0, r7
 ; THUMB-A-NEXT:    lsl.w r3, r12, r3
 ; THUMB-A-NEXT:    orr.w r1, r1, lr
-; THUMB-A-NEXT:    bfc r2, #23, #9
+; THUMB-A-NEXT:    ubfx r2, r2, #0, #23
 ; THUMB-A-NEXT:    orrs r0, r3
 ; THUMB-A-NEXT:    add sp, #68
 ; THUMB-A-NEXT:    pop.w {r4, r5, r6, r7, r8, r9, r10, r11, pc}

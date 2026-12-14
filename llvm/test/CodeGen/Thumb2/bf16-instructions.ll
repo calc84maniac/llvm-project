@@ -1956,13 +1956,13 @@ define bfloat @test_fma(bfloat %a, bfloat %b, bfloat %c) {
 define bfloat @test_fabs(bfloat %a) {
 ; CHECK-NOFP-LABEL: test_fabs:
 ; CHECK-NOFP:       @ %bb.0:
-; CHECK-NOFP-NEXT:    bfc r0, #15, #17
+; CHECK-NOFP-NEXT:    ubfx r0, r0, #0, #15
 ; CHECK-NOFP-NEXT:    bx lr
 ;
 ; CHECK-FP-LABEL: test_fabs:
 ; CHECK-FP:       @ %bb.0:
 ; CHECK-FP-NEXT:    vmov r0, s0
-; CHECK-FP-NEXT:    bfc r0, #15, #17
+; CHECK-FP-NEXT:    ubfx r0, r0, #0, #15
 ; CHECK-FP-NEXT:    vmov s0, r0
 ; CHECK-FP-NEXT:    bx lr
   %r = call bfloat @llvm.fabs.bf16(bfloat %a)
@@ -2041,7 +2041,7 @@ define bfloat @test_copysign(bfloat %a, bfloat %b) {
 ; CHECK-FP-NEXT:    vmov r0, s0
 ; CHECK-FP-NEXT:    vmov r1, s1
 ; CHECK-FP-NEXT:    and r1, r1, #32768
-; CHECK-FP-NEXT:    bfc r0, #15, #17
+; CHECK-FP-NEXT:    ubfx r0, r0, #0, #15
 ; CHECK-FP-NEXT:    add r0, r1
 ; CHECK-FP-NEXT:    vmov.f16 s0, r0
 ; CHECK-FP-NEXT:    vmov.f16 r0, s0
@@ -2055,7 +2055,7 @@ define bfloat @test_copysign_f32(bfloat %a, float %b) {
 ; CHECK-NOFP-LABEL: test_copysign_f32:
 ; CHECK-NOFP:       @ %bb.0:
 ; CHECK-NOFP-NEXT:    and r1, r1, #-2147483648
-; CHECK-NOFP-NEXT:    bfc r0, #15, #17
+; CHECK-NOFP-NEXT:    ubfx r0, r0, #0, #15
 ; CHECK-NOFP-NEXT:    orr.w r0, r0, r1, lsr #16
 ; CHECK-NOFP-NEXT:    bx lr
 ;
@@ -2064,7 +2064,7 @@ define bfloat @test_copysign_f32(bfloat %a, float %b) {
 ; CHECK-FP-NEXT:    vmov r0, s0
 ; CHECK-FP-NEXT:    vmov r1, s1
 ; CHECK-FP-NEXT:    and r1, r1, #-2147483648
-; CHECK-FP-NEXT:    bfc r0, #15, #17
+; CHECK-FP-NEXT:    ubfx r0, r0, #0, #15
 ; CHECK-FP-NEXT:    orr.w r0, r0, r1, lsr #16
 ; CHECK-FP-NEXT:    vmov.f16 s0, r0
 ; CHECK-FP-NEXT:    vmov.f16 r0, s0
@@ -2079,7 +2079,7 @@ define bfloat @test_copysign_f64(bfloat %a, double %b) {
 ; CHECK-NOFP-LABEL: test_copysign_f64:
 ; CHECK-NOFP:       @ %bb.0:
 ; CHECK-NOFP-NEXT:    and r1, r3, #-2147483648
-; CHECK-NOFP-NEXT:    bfc r0, #15, #17
+; CHECK-NOFP-NEXT:    ubfx r0, r0, #0, #15
 ; CHECK-NOFP-NEXT:    orr.w r0, r0, r1, lsr #16
 ; CHECK-NOFP-NEXT:    bx lr
 ;
@@ -2088,7 +2088,7 @@ define bfloat @test_copysign_f64(bfloat %a, double %b) {
 ; CHECK-FP-NEXT:    vmov r0, s0
 ; CHECK-FP-NEXT:    vmov r1, r2, d1
 ; CHECK-FP-NEXT:    and r1, r2, #-2147483648
-; CHECK-FP-NEXT:    bfc r0, #15, #17
+; CHECK-FP-NEXT:    ubfx r0, r0, #0, #15
 ; CHECK-FP-NEXT:    orr.w r0, r0, r1, lsr #16
 ; CHECK-FP-NEXT:    vmov.f16 s0, r0
 ; CHECK-FP-NEXT:    vmov.f16 r0, s0
@@ -2112,7 +2112,7 @@ define float @test_copysign_extended(bfloat %a, bfloat %b) {
 ; CHECK-FP-NEXT:    vmov r0, s0
 ; CHECK-FP-NEXT:    vmov r1, s1
 ; CHECK-FP-NEXT:    and r1, r1, #32768
-; CHECK-FP-NEXT:    bfc r0, #15, #17
+; CHECK-FP-NEXT:    ubfx r0, r0, #0, #15
 ; CHECK-FP-NEXT:    add r0, r1
 ; CHECK-FP-NEXT:    lsls r0, r0, #16
 ; CHECK-FP-NEXT:    vmov s0, r0

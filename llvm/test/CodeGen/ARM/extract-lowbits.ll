@@ -2376,17 +2376,17 @@ define i32 @bzhi32_constant_mask32_load(ptr %val) nounwind {
 define i32 @bzhi32_constant_mask16(i32 %val) nounwind {
 ; V7M-LABEL: bzhi32_constant_mask16:
 ; V7M:       @ %bb.0:
-; V7M-NEXT:    bfc r0, #15, #17
+; V7M-NEXT:    ubfx r0, r0, #0, #15
 ; V7M-NEXT:    bx lr
 ;
 ; V7A-LABEL: bzhi32_constant_mask16:
 ; V7A:       @ %bb.0:
-; V7A-NEXT:    bfc r0, #15, #17
+; V7A-NEXT:    ubfx r0, r0, #0, #15
 ; V7A-NEXT:    bx lr
 ;
 ; V7A-T-LABEL: bzhi32_constant_mask16:
 ; V7A-T:       @ %bb.0:
-; V7A-T-NEXT:    bfc r0, #15, #17
+; V7A-T-NEXT:    ubfx r0, r0, #0, #15
 ; V7A-T-NEXT:    bx lr
 ;
 ; V6M-LABEL: bzhi32_constant_mask16:
@@ -2406,19 +2406,19 @@ define i32 @bzhi32_constant_mask16_load(ptr %val) nounwind {
 ; V7M-LABEL: bzhi32_constant_mask16_load:
 ; V7M:       @ %bb.0:
 ; V7M-NEXT:    ldr r0, [r0]
-; V7M-NEXT:    bfc r0, #15, #17
+; V7M-NEXT:    ubfx r0, r0, #0, #15
 ; V7M-NEXT:    bx lr
 ;
 ; V7A-LABEL: bzhi32_constant_mask16_load:
 ; V7A:       @ %bb.0:
 ; V7A-NEXT:    ldr r0, [r0]
-; V7A-NEXT:    bfc r0, #15, #17
+; V7A-NEXT:    ubfx r0, r0, #0, #15
 ; V7A-NEXT:    bx lr
 ;
 ; V7A-T-LABEL: bzhi32_constant_mask16_load:
 ; V7A-T:       @ %bb.0:
 ; V7A-T-NEXT:    ldr r0, [r0]
-; V7A-T-NEXT:    bfc r0, #15, #17
+; V7A-T-NEXT:    ubfx r0, r0, #0, #15
 ; V7A-T-NEXT:    bx lr
 ;
 ; V6M-LABEL: bzhi32_constant_mask16_load:
@@ -2620,19 +2620,19 @@ define i64 @bzhi64_constant_mask32_load(ptr %val) nounwind {
 define i64 @bzhi64_constant_mask16(i64 %val) nounwind {
 ; V7M-LABEL: bzhi64_constant_mask16:
 ; V7M:       @ %bb.0:
-; V7M-NEXT:    bfc r0, #15, #17
+; V7M-NEXT:    ubfx r0, r0, #0, #15
 ; V7M-NEXT:    movs r1, #0
 ; V7M-NEXT:    bx lr
 ;
 ; V7A-LABEL: bzhi64_constant_mask16:
 ; V7A:       @ %bb.0:
-; V7A-NEXT:    bfc r0, #15, #17
+; V7A-NEXT:    ubfx r0, r0, #0, #15
 ; V7A-NEXT:    mov r1, #0
 ; V7A-NEXT:    bx lr
 ;
 ; V7A-T-LABEL: bzhi64_constant_mask16:
 ; V7A-T:       @ %bb.0:
-; V7A-T-NEXT:    bfc r0, #15, #17
+; V7A-T-NEXT:    ubfx r0, r0, #0, #15
 ; V7A-T-NEXT:    movs r1, #0
 ; V7A-T-NEXT:    bx lr
 ;
@@ -2655,21 +2655,21 @@ define i64 @bzhi64_constant_mask16_load(ptr %val) nounwind {
 ; V7M:       @ %bb.0:
 ; V7M-NEXT:    ldr r0, [r0]
 ; V7M-NEXT:    movs r1, #0
-; V7M-NEXT:    bfc r0, #15, #17
+; V7M-NEXT:    ubfx r0, r0, #0, #15
 ; V7M-NEXT:    bx lr
 ;
 ; V7A-LABEL: bzhi64_constant_mask16_load:
 ; V7A:       @ %bb.0:
 ; V7A-NEXT:    ldr r0, [r0]
 ; V7A-NEXT:    mov r1, #0
-; V7A-NEXT:    bfc r0, #15, #17
+; V7A-NEXT:    ubfx r0, r0, #0, #15
 ; V7A-NEXT:    bx lr
 ;
 ; V7A-T-LABEL: bzhi64_constant_mask16_load:
 ; V7A-T:       @ %bb.0:
 ; V7A-T-NEXT:    ldr r0, [r0]
 ; V7A-T-NEXT:    movs r1, #0
-; V7A-T-NEXT:    bfc r0, #15, #17
+; V7A-T-NEXT:    ubfx r0, r0, #0, #15
 ; V7A-T-NEXT:    bx lr
 ;
 ; V6M-LABEL: bzhi64_constant_mask16_load:

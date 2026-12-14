@@ -6,9 +6,9 @@ define i1 @test_urem_odd(i13 %X) nounwind {
 ; CHECK:       @ %bb.0:
 ; CHECK-NEXT:    movw r1, #3277
 ; CHECK-NEXT:    movw r2, #1639
-; CHECK-NEXT:    muls r1, r0, r1
+; CHECK-NEXT:    muls r0, r1, r0
+; CHECK-NEXT:    ubfx r1, r0, #0, #13
 ; CHECK-NEXT:    movs r0, #0
-; CHECK-NEXT:    bfc r1, #13, #19
 ; CHECK-NEXT:    cmp r1, r2
 ; CHECK-NEXT:    it lo
 ; CHECK-NEXT:    movlo r0, #1
@@ -59,9 +59,9 @@ define i1 @test_urem_negative_odd(i9 %X) nounwind {
 ; CHECK-LABEL: test_urem_negative_odd:
 ; CHECK:       @ %bb.0:
 ; CHECK-NEXT:    movw r1, #307
-; CHECK-NEXT:    muls r1, r0, r1
+; CHECK-NEXT:    muls r0, r1, r0
+; CHECK-NEXT:    ubfx r1, r0, #0, #9
 ; CHECK-NEXT:    movs r0, #0
-; CHECK-NEXT:    bfc r1, #9, #23
 ; CHECK-NEXT:    cmp r1, #1
 ; CHECK-NEXT:    it hi
 ; CHECK-NEXT:    movhi r0, #1
