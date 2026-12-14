@@ -149,20 +149,17 @@ define b8 @test_bitinsert_b8_off1(b8 %base, i1 %val) {
 define b16 @test_bitinsert_b16_off8(b16 %base, i8 %val) {
 ; ARM-LABEL: test_bitinsert_b16_off8:
 ; ARM:       @ %bb.0:
-; ARM-NEXT:    uxtb r0, r0
-; ARM-NEXT:    orr r0, r0, r1, lsl #8
+; ARM-NEXT:    bfi r0, r1, #8, #24
 ; ARM-NEXT:    bx lr
 ;
 ; THUMB-M-LABEL: test_bitinsert_b16_off8:
 ; THUMB-M:       @ %bb.0:
-; THUMB-M-NEXT:    uxtb r0, r0
-; THUMB-M-NEXT:    orr.w r0, r0, r1, lsl #8
+; THUMB-M-NEXT:    bfi r0, r1, #8, #24
 ; THUMB-M-NEXT:    bx lr
 ;
 ; THUMB-A-LABEL: test_bitinsert_b16_off8:
 ; THUMB-A:       @ %bb.0:
-; THUMB-A-NEXT:    uxtb r0, r0
-; THUMB-A-NEXT:    orr.w r0, r0, r1, lsl #8
+; THUMB-A-NEXT:    bfi r0, r1, #8, #24
 ; THUMB-A-NEXT:    bx lr
   %result = bitinsert b16 %base, i8 %val, i32 8
   ret b16 %result

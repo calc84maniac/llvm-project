@@ -1662,44 +1662,36 @@ define <8 x i8> @shl_into_vsli_i8(<8 x i8> %a, <8 x i8> %b) {
 ;
 ; CHECK-ALIGN-LABEL: shl_into_vsli_i8:
 ; CHECK-ALIGN:       @ %bb.0: @ %bb1
+; CHECK-ALIGN-NEXT:    ldrb.w r12, [sp, #52]
 ; CHECK-ALIGN-NEXT:    ldrb.w r1, [sp, #20]
-; CHECK-ALIGN-NEXT:    and r12, r1, #7
-; CHECK-ALIGN-NEXT:    ldrb.w r1, [sp, #52]
-; CHECK-ALIGN-NEXT:    orr.w r1, r12, r1, lsl #3
+; CHECK-ALIGN-NEXT:    bfi r1, r12, #3, #29
 ; CHECK-ALIGN-NEXT:    strb r1, [r0, #7]
+; CHECK-ALIGN-NEXT:    ldrb.w r12, [sp, #48]
 ; CHECK-ALIGN-NEXT:    ldrb.w r1, [sp, #16]
-; CHECK-ALIGN-NEXT:    and r12, r1, #7
-; CHECK-ALIGN-NEXT:    ldrb.w r1, [sp, #48]
-; CHECK-ALIGN-NEXT:    orr.w r1, r12, r1, lsl #3
+; CHECK-ALIGN-NEXT:    bfi r1, r12, #3, #29
 ; CHECK-ALIGN-NEXT:    strb r1, [r0, #6]
+; CHECK-ALIGN-NEXT:    ldrb.w r12, [sp, #44]
 ; CHECK-ALIGN-NEXT:    ldrb.w r1, [sp, #12]
-; CHECK-ALIGN-NEXT:    and r12, r1, #7
-; CHECK-ALIGN-NEXT:    ldrb.w r1, [sp, #44]
-; CHECK-ALIGN-NEXT:    orr.w r1, r12, r1, lsl #3
+; CHECK-ALIGN-NEXT:    bfi r1, r12, #3, #29
 ; CHECK-ALIGN-NEXT:    strb r1, [r0, #5]
+; CHECK-ALIGN-NEXT:    ldrb.w r12, [sp, #40]
 ; CHECK-ALIGN-NEXT:    ldrb.w r1, [sp, #8]
-; CHECK-ALIGN-NEXT:    and r12, r1, #7
-; CHECK-ALIGN-NEXT:    ldrb.w r1, [sp, #40]
-; CHECK-ALIGN-NEXT:    orr.w r1, r12, r1, lsl #3
+; CHECK-ALIGN-NEXT:    bfi r1, r12, #3, #29
 ; CHECK-ALIGN-NEXT:    strb r1, [r0, #4]
+; CHECK-ALIGN-NEXT:    ldrb.w r12, [sp, #36]
 ; CHECK-ALIGN-NEXT:    ldrb.w r1, [sp, #4]
-; CHECK-ALIGN-NEXT:    and r12, r1, #7
-; CHECK-ALIGN-NEXT:    ldrb.w r1, [sp, #36]
-; CHECK-ALIGN-NEXT:    orr.w r1, r12, r1, lsl #3
+; CHECK-ALIGN-NEXT:    bfi r1, r12, #3, #29
 ; CHECK-ALIGN-NEXT:    strb r1, [r0, #3]
+; CHECK-ALIGN-NEXT:    ldrb.w r12, [sp, #32]
 ; CHECK-ALIGN-NEXT:    ldrb.w r1, [sp]
-; CHECK-ALIGN-NEXT:    and r12, r1, #7
-; CHECK-ALIGN-NEXT:    ldrb.w r1, [sp, #32]
-; CHECK-ALIGN-NEXT:    orr.w r1, r12, r1, lsl #3
+; CHECK-ALIGN-NEXT:    bfi r1, r12, #3, #29
 ; CHECK-ALIGN-NEXT:    strb r1, [r0, #2]
-; CHECK-ALIGN-NEXT:    and r1, r3, #7
-; CHECK-ALIGN-NEXT:    ldrb.w r3, [sp, #28]
-; CHECK-ALIGN-NEXT:    orr.w r1, r1, r3, lsl #3
-; CHECK-ALIGN-NEXT:    strb r1, [r0, #1]
-; CHECK-ALIGN-NEXT:    and r1, r2, #7
-; CHECK-ALIGN-NEXT:    ldrb.w r2, [sp, #24]
-; CHECK-ALIGN-NEXT:    orr.w r1, r1, r2, lsl #3
-; CHECK-ALIGN-NEXT:    strb r1, [r0]
+; CHECK-ALIGN-NEXT:    ldrb.w r1, [sp, #28]
+; CHECK-ALIGN-NEXT:    bfi r3, r1, #3, #29
+; CHECK-ALIGN-NEXT:    ldrb.w r1, [sp, #24]
+; CHECK-ALIGN-NEXT:    strb r3, [r0, #1]
+; CHECK-ALIGN-NEXT:    bfi r2, r1, #3, #29
+; CHECK-ALIGN-NEXT:    strb r2, [r0]
 ; CHECK-ALIGN-NEXT:    bx lr
 ;
 ; CHECK-V6M-LABEL: shl_into_vsli_i8:
@@ -1849,18 +1841,14 @@ define <4 x i16> @shl_into_vsli_i16(<4 x i16> %a, <4 x i16> %b) {
 ;
 ; CHECK-ALIGN-LABEL: shl_into_vsli_i16:
 ; CHECK-ALIGN:       @ %bb.0: @ %bb1
-; CHECK-ALIGN-NEXT:    and r12, r0, #7
-; CHECK-ALIGN-NEXT:    ldrh.w r0, [sp]
-; CHECK-ALIGN-NEXT:    orr.w r0, r12, r0, lsl #3
-; CHECK-ALIGN-NEXT:    and r12, r1, #7
-; CHECK-ALIGN-NEXT:    ldrh.w r1, [sp, #4]
-; CHECK-ALIGN-NEXT:    orr.w r1, r12, r1, lsl #3
-; CHECK-ALIGN-NEXT:    and r12, r2, #7
-; CHECK-ALIGN-NEXT:    ldrh.w r2, [sp, #8]
-; CHECK-ALIGN-NEXT:    orr.w r2, r12, r2, lsl #3
-; CHECK-ALIGN-NEXT:    and r12, r3, #7
-; CHECK-ALIGN-NEXT:    ldrh.w r3, [sp, #12]
-; CHECK-ALIGN-NEXT:    orr.w r3, r12, r3, lsl #3
+; CHECK-ALIGN-NEXT:    ldrh.w r12, [sp]
+; CHECK-ALIGN-NEXT:    bfi r0, r12, #3, #29
+; CHECK-ALIGN-NEXT:    ldrh.w r12, [sp, #4]
+; CHECK-ALIGN-NEXT:    bfi r1, r12, #3, #29
+; CHECK-ALIGN-NEXT:    ldrh.w r12, [sp, #8]
+; CHECK-ALIGN-NEXT:    bfi r2, r12, #3, #29
+; CHECK-ALIGN-NEXT:    ldrh.w r12, [sp, #12]
+; CHECK-ALIGN-NEXT:    bfi r3, r12, #3, #29
 ; CHECK-ALIGN-NEXT:    bx lr
 ;
 ; CHECK-V6M-LABEL: shl_into_vsli_i16:
@@ -1948,10 +1936,8 @@ define <2 x i32> @shl_into_vsli_i32(<2 x i32> %a, <2 x i32> %b) {
 ;
 ; CHECK-ALIGN-LABEL: shl_into_vsli_i32:
 ; CHECK-ALIGN:       @ %bb.0: @ %bb1
-; CHECK-ALIGN-NEXT:    and r0, r0, #7
-; CHECK-ALIGN-NEXT:    and r1, r1, #7
-; CHECK-ALIGN-NEXT:    orr.w r0, r0, r2, lsl #3
-; CHECK-ALIGN-NEXT:    orr.w r1, r1, r3, lsl #3
+; CHECK-ALIGN-NEXT:    bfi r0, r2, #3, #29
+; CHECK-ALIGN-NEXT:    bfi r1, r3, #3, #29
 ; CHECK-ALIGN-NEXT:    bx lr
 ;
 ; CHECK-V6M-LABEL: shl_into_vsli_i32:
@@ -2029,10 +2015,8 @@ define <2 x i32> @shl_into_vsli_shift1(<2 x i32> %a, <2 x i32> %b) {
 ;
 ; CHECK-ALIGN-LABEL: shl_into_vsli_shift1:
 ; CHECK-ALIGN:       @ %bb.0: @ %bb1
-; CHECK-ALIGN-NEXT:    and r0, r0, #1
-; CHECK-ALIGN-NEXT:    and r1, r1, #1
-; CHECK-ALIGN-NEXT:    orr.w r0, r0, r2, lsl #1
-; CHECK-ALIGN-NEXT:    orr.w r1, r1, r3, lsl #1
+; CHECK-ALIGN-NEXT:    bfi r0, r2, #1, #31
+; CHECK-ALIGN-NEXT:    bfi r1, r3, #1, #31
 ; CHECK-ALIGN-NEXT:    bx lr
 ;
 ; CHECK-V6M-LABEL: shl_into_vsli_shift1:
@@ -2123,15 +2107,13 @@ define <2 x i64> @shl_into_vsli_i64(<2 x i64> %a, <2 x i64> %b) {
 ; CHECK-ALIGN-LABEL: shl_into_vsli_i64:
 ; CHECK-ALIGN:       @ %bb.0: @ %bb1
 ; CHECK-ALIGN-NEXT:    ldr r3, [sp, #4]
-; CHECK-ALIGN-NEXT:    and r0, r0, #7
 ; CHECK-ALIGN-NEXT:    ldr r1, [sp]
-; CHECK-ALIGN-NEXT:    and r2, r2, #7
 ; CHECK-ALIGN-NEXT:    ldr.w r12, [sp, #8]
 ; CHECK-ALIGN-NEXT:    lsls r3, r3, #3
-; CHECK-ALIGN-NEXT:    orr.w r0, r0, r1, lsl #3
+; CHECK-ALIGN-NEXT:    bfi r0, r1, #3, #29
 ; CHECK-ALIGN-NEXT:    orr.w r1, r3, r1, lsr #29
 ; CHECK-ALIGN-NEXT:    ldr r3, [sp, #12]
-; CHECK-ALIGN-NEXT:    orr.w r2, r2, r12, lsl #3
+; CHECK-ALIGN-NEXT:    bfi r2, r12, #3, #29
 ; CHECK-ALIGN-NEXT:    lsls r3, r3, #3
 ; CHECK-ALIGN-NEXT:    orr.w r3, r3, r12, lsr #29
 ; CHECK-ALIGN-NEXT:    bx lr

@@ -567,6 +567,20 @@ def tb_mul : PatFrag<(ops node:$a, node:$b),
 def tt_mul : PatFrag<(ops node:$a, node:$b),
                      (mul (sra node:$a, (i32 16)), (sra node:$b, (i32 16)))>;
 
+// Pattern for bitfield insert into the uppermost part of a register.
+def bfi_upper : PatFrag<(ops node:$src, node:$Rn, node:$mask),
+                        (or (and node:$src, node:$mask), (shl node:$Rn, (i32 srcvalue))),[{
+  auto *CMask = dyn_cast<ConstantSDNode>(N->getOperand(0)->getOperand(1));
+  auto *CShift = dyn_cast<ConstantSDNode>(N->getOperand(1)->getOperand(1));
+  // Handle commutative property of OR
+  if (N->getOperand(0)->getOpcode() != ISD::AND)
+    std::swap(CMask, CShift);
+  if (!CMask || !CShift)
+    return false;
+
+  return CMask->getAPIntValue().isMask(CShift->getZExtValue());
+}]>;
+
 /// Split a 32-bit immediate into two 16 bit parts.
 def hi16 : SDNodeXForm<imm, [{
   return CurDAG->getTargetConstant((uint32_t)N->getZExtValue() >> 16, SDLoc(N),
@@ -6359,6 +6373,10 @@ def : ARMV6Pat<(add GPR:$Rn, (sext_inreg GPRnopc:$Rm, i8)),
                (SXTAB GPR:$Rn, GPRnopc:$Rm, 0)>;
 def : ARMV6Pat<(add GPR:$Rn, (sext_inreg GPRnopc:$Rm, i16)),
                (SXTAH GPR:$Rn, GPRnopc:$Rm, 0)>;
+
+// Upper bitfield insert
+def : ARMV6T2Pat<(bfi_upper GPRnopc:$src, GPR:$Rn, bf_inv_mask_imm:$mask),
+                 (BFI GPRnopc:$src, GPR:$Rn, bf_inv_mask_imm:$mask)>;
 
 // Atomic load/store patterns
 def : ARMPat<(atomic_load_azext_8 ldst_so_reg:$src),

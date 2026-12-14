@@ -4918,6 +4918,10 @@ def : T2Pat<(add rGPR:$Rn, (sext_inreg rGPR:$Rm, i16)),
             (t2SXTAH rGPR:$Rn, rGPR:$Rm, 0)>,
            Requires<[HasDSP, IsThumb2]>;
 
+// Upper bitfield insert
+def : T2Pat<(bfi_upper rGPR:$src, rGPR:$Rn, bf_inv_mask_imm:$mask),
+            (t2BFI rGPR:$src, rGPR:$Rn, bf_inv_mask_imm:$mask)>;
+
 // Atomic load/store patterns
 def : T2Pat<(atomic_load_azext_8   t2addrmode_imm12:$addr),
             (t2LDRBi12  t2addrmode_imm12:$addr)>;
