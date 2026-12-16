@@ -57,10 +57,10 @@ define i37 @fshl_i37(i37 %x, i37 %y, i37 %z) {
 ; SCALAR-NEXT:    lsr lr, r12, #18
 ; SCALAR-NEXT:    bfc r12, #18, #14
 ; SCALAR-NEXT:    orr r4, lr, r5, lsl #14
-; SCALAR-NEXT:    and r5, r5, #16
+; SCALAR-NEXT:    ubfx r5, r5, #4, #1
 ; SCALAR-NEXT:    bfc r4, #18, #14
 ; SCALAR-NEXT:    sub r4, r12, r4
-; SCALAR-NEXT:    add r5, r4, r5, lsr #4
+; SCALAR-NEXT:    add r5, r4, r5
 ; SCALAR-NEXT:    movw r4, #37197
 ; SCALAR-NEXT:    add r5, r5, #2
 ; SCALAR-NEXT:    movt r4, #47823
@@ -101,8 +101,8 @@ define i37 @fshl_i37(i37 %x, i37 %y, i37 %z) {
 ; NEON-NEXT:    orr r4, r4, lr, lsl #14
 ; NEON-NEXT:    bfc r4, #18, #14
 ; NEON-NEXT:    sub r12, r12, r4
-; NEON-NEXT:    and r4, lr, #16
-; NEON-NEXT:    add r4, r12, r4, lsr #4
+; NEON-NEXT:    ubfx r4, lr, #4, #1
+; NEON-NEXT:    add r4, r12, r4
 ; NEON-NEXT:    add r4, r4, #2
 ; NEON-NEXT:    add r12, r4, #524288
 ; NEON-NEXT:    movw r4, #37197
@@ -264,10 +264,10 @@ define i37 @fshr_i37(i37 %x, i37 %y, i37 %z) {
 ; SCALAR-NEXT:    lsr lr, r12, #18
 ; SCALAR-NEXT:    bfc r12, #18, #14
 ; SCALAR-NEXT:    orr r4, lr, r5, lsl #14
-; SCALAR-NEXT:    and r5, r5, #16
+; SCALAR-NEXT:    ubfx r5, r5, #4, #1
 ; SCALAR-NEXT:    bfc r4, #18, #14
 ; SCALAR-NEXT:    sub r4, r12, r4
-; SCALAR-NEXT:    add r5, r4, r5, lsr #4
+; SCALAR-NEXT:    add r5, r4, r5
 ; SCALAR-NEXT:    movw r4, #37197
 ; SCALAR-NEXT:    add r5, r5, #2
 ; SCALAR-NEXT:    movt r4, #47823
@@ -309,8 +309,8 @@ define i37 @fshr_i37(i37 %x, i37 %y, i37 %z) {
 ; NEON-NEXT:    orr r4, r4, lr, lsl #14
 ; NEON-NEXT:    bfc r4, #18, #14
 ; NEON-NEXT:    sub r12, r12, r4
-; NEON-NEXT:    and r4, lr, #16
-; NEON-NEXT:    add r4, r12, r4, lsr #4
+; NEON-NEXT:    ubfx r4, lr, #4, #1
+; NEON-NEXT:    add r4, r12, r4
 ; NEON-NEXT:    add r4, r4, #2
 ; NEON-NEXT:    add r12, r4, #524288
 ; NEON-NEXT:    movw r4, #37197

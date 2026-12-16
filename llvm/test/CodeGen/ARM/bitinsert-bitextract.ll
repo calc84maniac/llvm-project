@@ -3032,18 +3032,15 @@ define b231 @test_bitinsert_val_b123_into_b231_const_wordcross(b231 %base, b123 
 ; ARM-NEXT:    strb r6, [r0, #28]
 ; ARM-NEXT:    lsr r6, r7, #4
 ; ARM-NEXT:    lsl r7, r7, #28
-; ARM-NEXT:    bfc r5, #0, #23
+; ARM-NEXT:    orr r3, r3, r9, lsl #28
 ; ARM-NEXT:    orr r7, r7, r1, lsr #4
 ; ARM-NEXT:    orr r1, r4, r1, lsl #28
-; ARM-NEXT:    movw r4, #65520
-; ARM-NEXT:    orr r3, r3, r9, lsl #28
-; ARM-NEXT:    movt r4, #2047
+; ARM-NEXT:    lsr r4, lr, #4
 ; ARM-NEXT:    stm r0, {r2, r3}
-; ARM-NEXT:    and r4, lr, r4
-; ARM-NEXT:    str r1, [r0, #8]
 ; ARM-NEXT:    orr r6, r6, lr, lsl #28
+; ARM-NEXT:    str r1, [r0, #8]
+; ARM-NEXT:    bfi r5, r4, #0, #23
 ; ARM-NEXT:    str r7, [r0, #12]
-; ARM-NEXT:    orr r5, r5, r4, lsr #4
 ; ARM-NEXT:    str r6, [r0, #16]
 ; ARM-NEXT:    str r5, [r0, #20]
 ; ARM-NEXT:    str r8, [r0, #24]
@@ -3054,24 +3051,21 @@ define b231 @test_bitinsert_val_b123_into_b231_const_wordcross(b231 %base, b123 
 ; THUMB-M-NEXT:    .save {r7, lr}
 ; THUMB-M-NEXT:    push {r7, lr}
 ; THUMB-M-NEXT:    ldr r1, [sp, #28]
-; THUMB-M-NEXT:    movw r12, #65520
-; THUMB-M-NEXT:    ldr.w lr, [sp, #44]
-; THUMB-M-NEXT:    movt r12, #2047
+; THUMB-M-NEXT:    ldr.w r12, [sp, #44]
 ; THUMB-M-NEXT:    and r1, r1, #127
 ; THUMB-M-NEXT:    strb r1, [r0, #28]
 ; THUMB-M-NEXT:    ldr r1, [sp, #24]
-; THUMB-M-NEXT:    and.w r12, r12, lr
 ; THUMB-M-NEXT:    str r1, [r0, #24]
+; THUMB-M-NEXT:    lsr.w lr, r12, #4
 ; THUMB-M-NEXT:    ldr r1, [sp, #20]
-; THUMB-M-NEXT:    bfc r1, #0, #23
-; THUMB-M-NEXT:    orr.w r1, r1, r12, lsr #4
-; THUMB-M-NEXT:    ldr.w r12, [sp, #40]
+; THUMB-M-NEXT:    bfi r1, lr, #0, #23
+; THUMB-M-NEXT:    ldr.w lr, [sp, #40]
 ; THUMB-M-NEXT:    str r1, [r0, #20]
-; THUMB-M-NEXT:    lsr.w r1, r12, #4
-; THUMB-M-NEXT:    orr.w r1, r1, lr, lsl #28
-; THUMB-M-NEXT:    str r1, [r0, #16]
-; THUMB-M-NEXT:    lsl.w r1, r12, #28
+; THUMB-M-NEXT:    lsr.w r1, lr, #4
+; THUMB-M-NEXT:    orr.w r1, r1, r12, lsl #28
 ; THUMB-M-NEXT:    ldr.w r12, [sp, #36]
+; THUMB-M-NEXT:    str r1, [r0, #16]
+; THUMB-M-NEXT:    lsl.w r1, lr, #28
 ; THUMB-M-NEXT:    ldr.w lr, [sp, #32]
 ; THUMB-M-NEXT:    orr.w r1, r1, r12, lsr #4
 ; THUMB-M-NEXT:    str r1, [r0, #12]
@@ -3099,17 +3093,14 @@ define b231 @test_bitinsert_val_b123_into_b231_const_wordcross(b231 %base, b123 
 ; THUMB-A-NEXT:    strb r6, [r0, #28]
 ; THUMB-A-NEXT:    lsrs r6, r7, #4
 ; THUMB-A-NEXT:    lsls r7, r7, #28
-; THUMB-A-NEXT:    bfc r5, #0, #23
+; THUMB-A-NEXT:    orr.w r3, r3, r9, lsl #28
 ; THUMB-A-NEXT:    orr.w r7, r7, r1, lsr #4
 ; THUMB-A-NEXT:    orr.w r1, r4, r1, lsl #28
-; THUMB-A-NEXT:    movw r4, #65520
-; THUMB-A-NEXT:    orr.w r3, r3, r9, lsl #28
-; THUMB-A-NEXT:    movt r4, #2047
-; THUMB-A-NEXT:    orr.w r6, r6, lr, lsl #28
-; THUMB-A-NEXT:    and.w r4, r4, lr
+; THUMB-A-NEXT:    lsr.w r4, lr, #4
 ; THUMB-A-NEXT:    strd r2, r3, [r0]
+; THUMB-A-NEXT:    bfi r5, r4, #0, #23
+; THUMB-A-NEXT:    orr.w r6, r6, lr, lsl #28
 ; THUMB-A-NEXT:    strd r1, r7, [r0, #8]
-; THUMB-A-NEXT:    orr.w r5, r5, r4, lsr #4
 ; THUMB-A-NEXT:    strd r6, r5, [r0, #16]
 ; THUMB-A-NEXT:    str.w r8, [r0, #24]
 ; THUMB-A-NEXT:    add sp, #4

@@ -18300,6 +18300,37 @@ static SDValue PerformShiftCombine(SDNode *N,
     }
   }
 
+  if ((ST->isThumb1Only() || ST->hasV6T2Ops()) && VT == MVT::i32 &&
+      N->getOpcode() == ISD::SRL &&
+      N->getOperand(0)->getOpcode() == ISD::AND &&
+      N->getOperand(0)->hasOneUse()) {
+    if (DCI.isBeforeLegalize() || DCI.isCalledByLegalizer())
+      return SDValue();
+    // Look for the pattern (shr (and x, AndMask), ShiftAmt). This doesn't
+    // usually show up because instcombine prefers to canonicalize it to
+    // (and (shr x, ShiftAmt) (shr AndMask, ShiftAmt)), but the shift can
+    // come out of GEP lowering in some cases.
+    SDValue N0 = N->getOperand(0);
+    ConstantSDNode *ShiftAmtNode = dyn_cast<ConstantSDNode>(N->getOperand(1));
+    if (!ShiftAmtNode)
+      return SDValue();
+    uint32_t ShiftAmt = static_cast<uint32_t>(ShiftAmtNode->getZExtValue());
+    ConstantSDNode *AndMaskNode = dyn_cast<ConstantSDNode>(N0->getOperand(1));
+    if (!AndMaskNode)
+      return SDValue();
+    uint32_t AndMask = static_cast<uint32_t>(AndMaskNode->getZExtValue());
+    AndMask >>= ShiftAmt;
+    // If it could become a LSLS+LSRS (Thumb1) or UBFX (V6T2), canonicalize it.
+    if (isMask_32(AndMask)) {
+      SDLoc DL(N);
+      SDValue SRL = DAG.getNode(ISD::SRL, DL, MVT::i32, N0->getOperand(0),
+                                DAG.getConstant(ShiftAmt, DL, MVT::i32));
+      return DAG.getNode(
+          ISD::AND, DL, MVT::i32, SRL,
+          DAG.getConstant(AndMask, DL, MVT::i32));
+    }
+  }
+
   // Nothing to be done for scalar shifts.
   const TargetLowering &TLI = DAG.getTargetLoweringInfo();
   if (!VT.isVector() || !TLI.isTypeLegal(VT))

@@ -18,14 +18,22 @@
 ; i8 scalar
 
 define i1 @scalar_i8_signbit_eq(i8 %x, i8 %y) nounwind {
-; ARM-LABEL: scalar_i8_signbit_eq:
-; ARM:       @ %bb.0:
-; ARM-NEXT:    uxtb r1, r1
-; ARM-NEXT:    lsl r0, r0, r1
-; ARM-NEXT:    mov r1, #1
-; ARM-NEXT:    uxtb r0, r0
-; ARM-NEXT:    eor r0, r1, r0, lsr #7
-; ARM-NEXT:    bx lr
+; ARM6-LABEL: scalar_i8_signbit_eq:
+; ARM6:       @ %bb.0:
+; ARM6-NEXT:    uxtb r1, r1
+; ARM6-NEXT:    lsl r0, r0, r1
+; ARM6-NEXT:    mov r1, #1
+; ARM6-NEXT:    uxtb r0, r0
+; ARM6-NEXT:    eor r0, r1, r0, lsr #7
+; ARM6-NEXT:    bx lr
+;
+; ARM78-LABEL: scalar_i8_signbit_eq:
+; ARM78:       @ %bb.0:
+; ARM78-NEXT:    uxtb r1, r1
+; ARM78-NEXT:    lsl r0, r0, r1
+; ARM78-NEXT:    mov r1, #1
+; ARM78-NEXT:    bic r0, r1, r0, lsr #7
+; ARM78-NEXT:    bx lr
 ;
 ; THUMB6-LABEL: scalar_i8_signbit_eq:
 ; THUMB6:       @ %bb.0:
@@ -42,8 +50,7 @@ define i1 @scalar_i8_signbit_eq(i8 %x, i8 %y) nounwind {
 ; THUMB78-NEXT:    uxtb r1, r1
 ; THUMB78-NEXT:    lsls r0, r1
 ; THUMB78-NEXT:    movs r1, #1
-; THUMB78-NEXT:    uxtb r0, r0
-; THUMB78-NEXT:    eor.w r0, r1, r0, lsr #7
+; THUMB78-NEXT:    bic.w r0, r1, r0, lsr #7
 ; THUMB78-NEXT:    bx lr
   %t0 = lshr i8 128, %y
   %t1 = and i8 %t0, %x
@@ -119,14 +126,22 @@ define i1 @scalar_i8_bitsinmiddle_eq(i8 %x, i8 %y) nounwind {
 ; i16 scalar
 
 define i1 @scalar_i16_signbit_eq(i16 %x, i16 %y) nounwind {
-; ARM-LABEL: scalar_i16_signbit_eq:
-; ARM:       @ %bb.0:
-; ARM-NEXT:    uxth r1, r1
-; ARM-NEXT:    lsl r0, r0, r1
-; ARM-NEXT:    mov r1, #1
-; ARM-NEXT:    uxth r0, r0
-; ARM-NEXT:    eor r0, r1, r0, lsr #15
-; ARM-NEXT:    bx lr
+; ARM6-LABEL: scalar_i16_signbit_eq:
+; ARM6:       @ %bb.0:
+; ARM6-NEXT:    uxth r1, r1
+; ARM6-NEXT:    lsl r0, r0, r1
+; ARM6-NEXT:    mov r1, #1
+; ARM6-NEXT:    uxth r0, r0
+; ARM6-NEXT:    eor r0, r1, r0, lsr #15
+; ARM6-NEXT:    bx lr
+;
+; ARM78-LABEL: scalar_i16_signbit_eq:
+; ARM78:       @ %bb.0:
+; ARM78-NEXT:    uxth r1, r1
+; ARM78-NEXT:    lsl r0, r0, r1
+; ARM78-NEXT:    mov r1, #1
+; ARM78-NEXT:    bic r0, r1, r0, lsr #15
+; ARM78-NEXT:    bx lr
 ;
 ; THUMB6-LABEL: scalar_i16_signbit_eq:
 ; THUMB6:       @ %bb.0:
@@ -144,8 +159,7 @@ define i1 @scalar_i16_signbit_eq(i16 %x, i16 %y) nounwind {
 ; THUMB78-NEXT:    uxth r1, r1
 ; THUMB78-NEXT:    lsls r0, r1
 ; THUMB78-NEXT:    movs r1, #1
-; THUMB78-NEXT:    uxth r0, r0
-; THUMB78-NEXT:    eor.w r0, r1, r0, lsr #15
+; THUMB78-NEXT:    bic.w r0, r1, r0, lsr #15
 ; THUMB78-NEXT:    bx lr
   %t0 = lshr i16 32768, %y
   %t1 = and i16 %t0, %x
@@ -862,21 +876,35 @@ define <4 x i1> @vec_4xi32_nonsplat_undef2_eq(<4 x i32> %x, <4 x i32> %y) nounwi
 ;------------------------------------------------------------------------------;
 
 define i1 @scalar_i8_signbit_ne(i8 %x, i8 %y) nounwind {
-; ARM-LABEL: scalar_i8_signbit_ne:
-; ARM:       @ %bb.0:
-; ARM-NEXT:    uxtb r1, r1
-; ARM-NEXT:    lsl r0, r0, r1
-; ARM-NEXT:    uxtb r0, r0
-; ARM-NEXT:    lsr r0, r0, #7
-; ARM-NEXT:    bx lr
+; ARM6-LABEL: scalar_i8_signbit_ne:
+; ARM6:       @ %bb.0:
+; ARM6-NEXT:    uxtb r1, r1
+; ARM6-NEXT:    lsl r0, r0, r1
+; ARM6-NEXT:    uxtb r0, r0
+; ARM6-NEXT:    lsr r0, r0, #7
+; ARM6-NEXT:    bx lr
 ;
-; THUMB-LABEL: scalar_i8_signbit_ne:
-; THUMB:       @ %bb.0:
-; THUMB-NEXT:    uxtb r1, r1
-; THUMB-NEXT:    lsls r0, r1
-; THUMB-NEXT:    uxtb r0, r0
-; THUMB-NEXT:    lsrs r0, r0, #7
-; THUMB-NEXT:    bx lr
+; ARM78-LABEL: scalar_i8_signbit_ne:
+; ARM78:       @ %bb.0:
+; ARM78-NEXT:    uxtb r1, r1
+; ARM78-NEXT:    lsl r0, r0, r1
+; ARM78-NEXT:    ubfx r0, r0, #7, #1
+; ARM78-NEXT:    bx lr
+;
+; THUMB6-LABEL: scalar_i8_signbit_ne:
+; THUMB6:       @ %bb.0:
+; THUMB6-NEXT:    uxtb r1, r1
+; THUMB6-NEXT:    lsls r0, r1
+; THUMB6-NEXT:    lsls r0, r0, #24
+; THUMB6-NEXT:    lsrs r0, r0, #31
+; THUMB6-NEXT:    bx lr
+;
+; THUMB78-LABEL: scalar_i8_signbit_ne:
+; THUMB78:       @ %bb.0:
+; THUMB78-NEXT:    uxtb r1, r1
+; THUMB78-NEXT:    lsls r0, r1
+; THUMB78-NEXT:    ubfx r0, r0, #7, #1
+; THUMB78-NEXT:    bx lr
   %t0 = lshr i8 128, %y
   %t1 = and i8 %t0, %x
   %res = icmp ne i8 %t1, 0 ;  we are perfectly happy with 'ne' predicate

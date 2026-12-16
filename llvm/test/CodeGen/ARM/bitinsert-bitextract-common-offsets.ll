@@ -23,20 +23,17 @@ define i1 @test_bitextract_b8_off0(b8 %src) {
 define i4 @test_bitextract_b8_nibble_hi(b8 %src) {
 ; ARM-LABEL: test_bitextract_b8_nibble_hi:
 ; ARM:       @ %bb.0:
-; ARM-NEXT:    uxtb r0, r0
-; ARM-NEXT:    lsr r0, r0, #4
+; ARM-NEXT:    ubfx r0, r0, #4, #4
 ; ARM-NEXT:    bx lr
 ;
 ; THUMB-M-LABEL: test_bitextract_b8_nibble_hi:
 ; THUMB-M:       @ %bb.0:
-; THUMB-M-NEXT:    uxtb r0, r0
-; THUMB-M-NEXT:    lsrs r0, r0, #4
+; THUMB-M-NEXT:    ubfx r0, r0, #4, #4
 ; THUMB-M-NEXT:    bx lr
 ;
 ; THUMB-A-LABEL: test_bitextract_b8_nibble_hi:
 ; THUMB-A:       @ %bb.0:
-; THUMB-A-NEXT:    uxtb r0, r0
-; THUMB-A-NEXT:    lsrs r0, r0, #4
+; THUMB-A-NEXT:    ubfx r0, r0, #4, #4
 ; THUMB-A-NEXT:    bx lr
   %result = bitextract i4, b8 %src, i32 4
   ret i4 %result
@@ -45,20 +42,17 @@ define i4 @test_bitextract_b8_nibble_hi(b8 %src) {
 define i1 @test_bitextract_b8_off_top(b8 %src) {
 ; ARM-LABEL: test_bitextract_b8_off_top:
 ; ARM:       @ %bb.0:
-; ARM-NEXT:    uxtb r0, r0
-; ARM-NEXT:    lsr r0, r0, #7
+; ARM-NEXT:    ubfx r0, r0, #7, #1
 ; ARM-NEXT:    bx lr
 ;
 ; THUMB-M-LABEL: test_bitextract_b8_off_top:
 ; THUMB-M:       @ %bb.0:
-; THUMB-M-NEXT:    uxtb r0, r0
-; THUMB-M-NEXT:    lsrs r0, r0, #7
+; THUMB-M-NEXT:    ubfx r0, r0, #7, #1
 ; THUMB-M-NEXT:    bx lr
 ;
 ; THUMB-A-LABEL: test_bitextract_b8_off_top:
 ; THUMB-A:       @ %bb.0:
-; THUMB-A-NEXT:    uxtb r0, r0
-; THUMB-A-NEXT:    lsrs r0, r0, #7
+; THUMB-A-NEXT:    ubfx r0, r0, #7, #1
 ; THUMB-A-NEXT:    bx lr
   %result = bitextract i1, b8 %src, i32 7
   ret i1 %result
@@ -67,20 +61,17 @@ define i1 @test_bitextract_b8_off_top(b8 %src) {
 define i8 @test_bitextract_b16_byte_hi(b16 %src) {
 ; ARM-LABEL: test_bitextract_b16_byte_hi:
 ; ARM:       @ %bb.0:
-; ARM-NEXT:    uxth r0, r0
-; ARM-NEXT:    lsr r0, r0, #8
+; ARM-NEXT:    ubfx r0, r0, #8, #8
 ; ARM-NEXT:    bx lr
 ;
 ; THUMB-M-LABEL: test_bitextract_b16_byte_hi:
 ; THUMB-M:       @ %bb.0:
-; THUMB-M-NEXT:    uxth r0, r0
-; THUMB-M-NEXT:    lsrs r0, r0, #8
+; THUMB-M-NEXT:    ubfx r0, r0, #8, #8
 ; THUMB-M-NEXT:    bx lr
 ;
 ; THUMB-A-LABEL: test_bitextract_b16_byte_hi:
 ; THUMB-A:       @ %bb.0:
-; THUMB-A-NEXT:    uxth r0, r0
-; THUMB-A-NEXT:    lsrs r0, r0, #8
+; THUMB-A-NEXT:    ubfx r0, r0, #8, #8
 ; THUMB-A-NEXT:    bx lr
   %result = bitextract i8, b16 %src, i32 8
   ret i8 %result
