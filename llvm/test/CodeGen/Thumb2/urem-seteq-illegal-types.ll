@@ -27,8 +27,7 @@ define i1 @test_urem_even(i27 %X) nounwind {
 ; CHECK-NEXT:    movt r2, #146
 ; CHECK-NEXT:    muls r0, r1, r0
 ; CHECK-NEXT:    ubfx r1, r0, #1, #26
-; CHECK-NEXT:    orr.w r0, r1, r0, lsl #26
-; CHECK-NEXT:    bic r1, r0, #-134217728
+; CHECK-NEXT:    bfi r1, r0, #26, #1
 ; CHECK-NEXT:    movs r0, #0
 ; CHECK-NEXT:    cmp r1, r2
 ; CHECK-NEXT:    it lo

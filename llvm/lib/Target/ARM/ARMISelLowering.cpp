@@ -14360,6 +14360,66 @@ static SDValue CombineANDShift(SDNode *N,
   return SDValue();
 }
 
+static SDValue CombineAndToBFIPattern(SDNode *N,
+                                      TargetLowering::DAGCombinerInfo &DCI,
+                                      const ARMSubtarget *Subtarget) {
+  // Allow DAGCombine to pattern-match before we touch the canonical form.
+  // This prevents accidentally matching bswap patterns, etc.
+  if (!DCI.isAfterLegalizeDAG())
+    return SDValue();
+
+  // BFI is only available on V6T2+
+  if (Subtarget->isThumb1Only() || !Subtarget->hasV6T2Ops())
+    return SDValue();
+
+  // Match the following pattern, often seen in non-i32 funnel shifts,
+  // and combine to a pattern which can be combined to BFI:
+  //   and (or (shl A, #shamt), B), mask) =>
+  //   or (and (shl A, #shamt), mask & bitsSetFrom(#shamt))), B)
+  // where isMask(mask) and (B & bitsSetFrom(#shamt)) is known zero.
+
+  EVT VT = N->getValueType(0);
+  SDValue N0 = N->getOperand(0);
+  SDValue N1 = N->getOperand(1);
+  SelectionDAG &DAG = DCI.DAG;
+  SDLoc DL(N);
+
+  // If the OR has more than one use, the transform is not profitable.
+  if (VT != MVT::i32 || N0->getOpcode() != ISD::OR || !N0->hasOneUse())
+    return SDValue();
+
+  // Must be a constant mask clearing the upper bits of a value.
+  ConstantSDNode *MaskC = dyn_cast<ConstantSDNode>(N1);
+  if (!MaskC || !MaskC->getAPIntValue().isMask())
+    return SDValue();
+
+  // Find a constant shift-left among the operands, and commute to Shl.
+  SDValue Shl = N0.getOperand(0);
+  SDValue Src = N0.getOperand(1);
+  if (!(Shl->getOpcode() == ISD::SHL &&
+        isa<ConstantSDNode>(Shl.getOperand(1)))) {
+    if (!(Src->getOpcode() == ISD::SHL &&
+          isa<ConstantSDNode>(Src.getOperand(1))))
+      return SDValue();
+    std::swap(Shl, Src);
+  }
+
+  // Check that the source operand has all-zero bits above the shift.
+  APInt Mask = APInt::getBitsSetFrom(32, Shl.getConstantOperandVal(1));
+  if (!DAG.MaskedValueIsZero(Src, Mask))
+    return SDValue();
+
+  // Get the intersected mask and make sure it's a valid BFI mask.
+  Mask &= MaskC->getAPIntValue();
+  if (!Mask.isShiftedMask())
+    return SDValue();
+
+  // Combine into the BFI-compatible pattern.
+  SDValue And = DAG.getNode(ISD::AND, DL, VT, Shl,
+                            DAG.getConstant(Mask, DL, MVT::i32));
+  return DAG.getNode(ISD::OR, DL, VT, And, Src);
+}
+
 static SDValue PerformANDCombine(SDNode *N,
                                  TargetLowering::DAGCombinerInfo &DCI,
                                  const ARMSubtarget *Subtarget) {
@@ -14392,6 +14452,9 @@ static SDValue PerformANDCombine(SDNode *N,
       }
     }
   }
+
+  if (SDValue Result = CombineAndToBFIPattern(N, DCI, Subtarget))
+    return Result;
 
   if (!Subtarget->isThumb1Only()) {
     // fold (and (select cc, -1, c), x) -> (select cc, x, (and, x, c))
@@ -14495,6 +14558,17 @@ static SDValue PerformORCombineToBFI(SDNode *N,
   if (VT != MVT::i32)
     return SDValue();
 
+  // Commute a one-use AND with a SHL to the first parameter, when possible.
+  if (N0.getOpcode() == ISD::AND && N0.hasOneUse()) {
+    if (N0.getOperand(0).getOpcode() != ISD::SHL &&
+        N1.getOpcode() == ISD::AND && N1.hasOneUse() &&
+        N1.getOperand(0).getOpcode() == ISD::SHL)
+      std::swap(N0, N1);
+  } else if (N1.getOpcode() == ISD::AND && N1.hasOneUse())
+    std::swap(N0, N1);
+  else
+    return SDValue();
+
   SDValue N00 = N0.getOperand(0);
 
   // The value and the mask need to be constants so we can verify this is
@@ -14528,12 +14602,10 @@ static SDValue PerformORCombineToBFI(SDNode *N,
       // now dead.
       return SDValue(N, 0);
     }
-  } else if (N1.getOpcode() == ISD::AND) {
+  } else if (N1.getOpcode() == ISD::AND &&
+             isa<ConstantSDNode>(N1.getOperand(1))) {
     // case (2) or (and A, mask), (and B, mask2) => ARMbfi A, (lsr B, amt), mask
-    ConstantSDNode *N11C = dyn_cast<ConstantSDNode>(N1.getOperand(1));
-    if (!N11C)
-      return SDValue();
-    unsigned Mask2 = N11C->getZExtValue();
+    unsigned Mask2 = N1.getConstantOperandVal(1);
 
     // Mask and ~Mask2 (or reverse) must be equivalent for the BFI pattern
     // as is to match. If the mask covers the top of the value, prefer
@@ -14575,19 +14647,23 @@ static SDValue PerformORCombineToBFI(SDNode *N,
     }
   }
 
-  if (DAG.MaskedValueIsZero(N1, MaskC->getAPIntValue()) &&
-      N00.getOpcode() == ISD::SHL && isa<ConstantSDNode>(N00.getOperand(1)) &&
-      ARM::isBitFieldInvertedMask(~Mask)) {
+  // Prevents accidentally matching bswap patterns, etc.
+  if (!DCI.isAfterLegalizeDAG())
+    return SDValue();
+
+  if (N00.getOpcode() == ISD::SHL && isa<ConstantSDNode>(N00.getOperand(1))) {
     // Case (3): or (and (shl A, #shamt), mask), B => ARMbfi B, A, ~mask
     // where lsb(mask) == #shamt and masked bits of B are known zero.
-    SDValue ShAmt = N00.getOperand(1);
-    unsigned ShAmtC = ShAmt->getAsZExtVal();
-    unsigned LSB = llvm::countr_zero(Mask);
-    if (ShAmtC != LSB)
+    unsigned ShAmt = N00.getConstantOperandVal(1);
+    // Clear the low bits in the mask which are known-zero from the shift.
+    APInt ShlMask = MaskC->getAPIntValue() & APInt::getBitsSetFrom(32, ShAmt);
+    unsigned MaskIdx, MaskLen;
+    if (!ShlMask.isShiftedMask(MaskIdx, MaskLen) || MaskIdx != ShAmt ||
+        !DAG.MaskedValueIsZero(N1, ShlMask))
       return SDValue();
 
     Res = DAG.getNode(ARMISD::BFI, DL, VT, N1, N00.getOperand(0),
-                      DAG.getConstant(~Mask, DL, MVT::i32));
+                      DAG.getConstant(~ShlMask, DL, MVT::i32));
 
     DCI.CombineTo(N, Res, false);
     // Return value from the original node to inform the combiner than N is
@@ -14810,10 +14886,8 @@ static SDValue PerformORCombine(SDNode *N, TargetLowering::DAGCombinerInfo &DCI,
 
   // Try to use the ARM/Thumb2 BFI (bitfield insert) instruction when
   // reasonable.
-  if (N0.getOpcode() == ISD::AND && N0.hasOneUse()) {
-    if (SDValue Res = PerformORCombineToBFI(N, DCI, Subtarget))
-      return Res;
-  }
+  if (SDValue Result = PerformORCombineToBFI(N, DCI, Subtarget))
+    return Result;
 
   if (SDValue Result = PerformSHLSimplify(N, DCI, Subtarget))
     return Result;

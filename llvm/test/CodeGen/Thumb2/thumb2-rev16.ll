@@ -135,8 +135,6 @@ define i32 @different_vars(i32 %a, i32 %b) {
 }
 
 
-; FIXME: this rev16 pattern is not matching
-
 ; 0xff000000 = 4278190080
 ; 0x00ff0000 = 16711680
 ; 0x0000ff00 = 65280
@@ -144,13 +142,7 @@ define i32 @different_vars(i32 %a, i32 %b) {
 define i32 @f2(i32 %a) {
 ; CHECK-LABEL: f2:
 ; CHECK:       @ %bb.0:
-; CHECK-NEXT:    mov.w r1, #16711680
-; CHECK-NEXT:    and r2, r0, #16711680
-; CHECK-NEXT:    and.w r1, r1, r0, lsr #8
-; CHECK-NEXT:    orr.w r1, r1, r2, lsl #8
-; CHECK-NEXT:    ubfx r2, r0, #8, #8
-; CHECK-NEXT:    bfi r2, r0, #8, #8
-; CHECK-NEXT:    adds r0, r2, r1
+; CHECK-NEXT:    rev16 r0, r0
 ; CHECK-NEXT:    bx lr
     %l8 = shl i32 %a, 8
     %r8 = lshr i32 %a, 8

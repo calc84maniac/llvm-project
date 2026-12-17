@@ -134,8 +134,7 @@ define i1 @test_urem_even(i27 %X) nounwind {
 ; ARM7-NEXT:    movt r2, #146
 ; ARM7-NEXT:    mul r0, r0, r1
 ; ARM7-NEXT:    ubfx r1, r0, #1, #26
-; ARM7-NEXT:    orr r0, r1, r0, lsl #26
-; ARM7-NEXT:    bic r1, r0, #-134217728
+; ARM7-NEXT:    bfi r1, r0, #26, #1
 ; ARM7-NEXT:    mov r0, #0
 ; ARM7-NEXT:    cmp r1, r2
 ; ARM7-NEXT:    movwlo r0, #1
@@ -149,8 +148,7 @@ define i1 @test_urem_even(i27 %X) nounwind {
 ; ARM8-NEXT:    movt r2, #146
 ; ARM8-NEXT:    mul r0, r0, r1
 ; ARM8-NEXT:    ubfx r1, r0, #1, #26
-; ARM8-NEXT:    orr r0, r1, r0, lsl #26
-; ARM8-NEXT:    bic r1, r0, #-134217728
+; ARM8-NEXT:    bfi r1, r0, #26, #1
 ; ARM8-NEXT:    mov r0, #0
 ; ARM8-NEXT:    cmp r1, r2
 ; ARM8-NEXT:    movwlo r0, #1
@@ -164,8 +162,7 @@ define i1 @test_urem_even(i27 %X) nounwind {
 ; NEON7-NEXT:    movt r2, #146
 ; NEON7-NEXT:    mul r0, r0, r1
 ; NEON7-NEXT:    ubfx r1, r0, #1, #26
-; NEON7-NEXT:    orr r0, r1, r0, lsl #26
-; NEON7-NEXT:    bic r1, r0, #-134217728
+; NEON7-NEXT:    bfi r1, r0, #26, #1
 ; NEON7-NEXT:    mov r0, #0
 ; NEON7-NEXT:    cmp r1, r2
 ; NEON7-NEXT:    movwlo r0, #1
@@ -179,8 +176,7 @@ define i1 @test_urem_even(i27 %X) nounwind {
 ; NEON8-NEXT:    movt r2, #146
 ; NEON8-NEXT:    mul r0, r0, r1
 ; NEON8-NEXT:    ubfx r1, r0, #1, #26
-; NEON8-NEXT:    orr r0, r1, r0, lsl #26
-; NEON8-NEXT:    bic r1, r0, #-134217728
+; NEON8-NEXT:    bfi r1, r0, #26, #1
 ; NEON8-NEXT:    mov r0, #0
 ; NEON8-NEXT:    cmp r1, r2
 ; NEON8-NEXT:    movwlo r0, #1
